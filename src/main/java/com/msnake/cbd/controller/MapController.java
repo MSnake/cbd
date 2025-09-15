@@ -1,8 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.dao.model.entity.MapEntity;
-import com.msnake.cbd.service.GameStateService;
 import com.msnake.cbd.service.MapService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
