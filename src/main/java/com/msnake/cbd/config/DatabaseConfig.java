@@ -28,6 +28,7 @@ import reactor.core.publisher.Mono;
 
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Objects;
 
 @Configuration
 @EnableTransactionManagement
@@ -69,7 +70,7 @@ public class DatabaseConfig {
     public BeforeConvertCallback<BaseEntity> beforeConvertCallback() {
         return (entity, table) -> {
             Instant now = Instant.now();
-            if (entity.getCreateTime() == null) {
+            if (Objects.isNull(entity.getCreateTime())) {
                 entity.setCreateTime(now);
             }
             entity.setLastModifyTime(now);

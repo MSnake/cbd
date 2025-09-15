@@ -1,0 +1,33 @@
+package com.msnake.cbd.mapper;
+
+import com.msnake.cbd.dao.model.entity.PlayerInfoEntity;
+import com.msnake.cbd.model.request.PlayerInfoRequestDto;
+import com.msnake.cbd.model.response.PlayerInfoResponseDto;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.ReportingPolicy;
+
+import java.util.UUID;
+
+@Mapper(componentModel = "spring",
+        unmappedTargetPolicy = ReportingPolicy.IGNORE
+)
+public interface PlayerInfoMapper extends BaseMapper {
+
+    @Mapping(target = "id", ignore = true)
+    PlayerInfoEntity requestDtoToEntity(PlayerInfoRequestDto dto);
+
+    PlayerInfoResponseDto entityToResponseDto(PlayerInfoEntity entity);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createTime", ignore = true)
+    @Mapping(target = "createUser", ignore = true)
+    void patchEntityFromEntity(PlayerInfoEntity from, @MappingTarget PlayerInfoEntity target);
+
+    default PlayerInfoEntity requestDtoToEntity(PlayerInfoRequestDto dto, UUID id) {
+        PlayerInfoEntity entity = requestDtoToEntity(dto);
+        entity.setId(id);
+        return entity;
+    }
+}
