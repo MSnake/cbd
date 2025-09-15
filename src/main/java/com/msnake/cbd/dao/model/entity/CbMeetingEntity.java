@@ -1,6 +1,6 @@
 package com.msnake.cbd.dao.model.entity;
 
-import com.msnake.cbd.dao.model.type.ChangeDirectionDao;
+import com.msnake.cbd.dao.model.type.ChangeDirectionType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -33,7 +33,7 @@ public class CbMeetingEntity extends BaseEntity {
      * Поле БД - change_direction
      */
     @Column("change_direction")
-    private ChangeDirectionDao changeDirection;
+    private ChangeDirectionType changeDirection;
     /**
      * Поле БД - change_rate
      */

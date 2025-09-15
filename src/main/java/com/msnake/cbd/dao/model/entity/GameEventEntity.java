@@ -1,7 +1,7 @@
 package com.msnake.cbd.dao.model.entity;
 
-import com.msnake.cbd.dao.model.type.ActivationStatusTypeDao;
-import com.msnake.cbd.dao.model.type.GameEventTypeDao;
+import com.msnake.cbd.dao.model.type.ActivationStatusType;
+import com.msnake.cbd.dao.model.type.GameEventType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -40,12 +40,12 @@ public class GameEventEntity extends BaseEntity {
      * Поле БД - event_type
      */
     @Column("event_type")
-    private GameEventTypeDao eventType;
+    private GameEventType eventType;
     /**
      * Поле БД - status
      */
     @Column("status")
-    private ActivationStatusTypeDao status;
+    private ActivationStatusType status;
     /**
      * Поле БД - start_time
      */

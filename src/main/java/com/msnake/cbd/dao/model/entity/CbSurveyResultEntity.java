@@ -1,8 +1,8 @@
 package com.msnake.cbd.dao.model.entity;
 
-import com.msnake.cbd.dao.model.type.ChangeDirectionDao;
-import com.msnake.cbd.dao.model.type.NotificationResultStatusDao;
-import com.msnake.cbd.dao.model.type.PredictionResultStatusDao;
+import com.msnake.cbd.dao.model.type.ChangeDirectionType;
+import com.msnake.cbd.dao.model.type.NotificationResultStatusType;
+import com.msnake.cbd.dao.model.type.PredictionResultStatusType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -40,7 +40,7 @@ public class CbSurveyResultEntity extends BaseEntity {
      * Поле БД - change_direction
      */
     @Column("change_direction")
-    private ChangeDirectionDao changeDirection;
+    private ChangeDirectionType changeDirection;
     /**
      * Поле БД - change_rate
      */
@@ -50,10 +50,10 @@ public class CbSurveyResultEntity extends BaseEntity {
      * Поле БД - prediction_result_status
      */
     @Column("prediction_result_status")
-    private PredictionResultStatusDao predictionResultStatus;
+    private PredictionResultStatusType predictionResultStatus;
     /**
      * Поле БД - notification_result_status
      */
     @Column("notification_result_status")
-    private NotificationResultStatusDao notificationResultStatus;
+    private NotificationResultStatusType notificationResultStatus;
 }

@@ -1,7 +1,17 @@
 package com.msnake.cbd.config;
 
+import com.msnake.cbd.dao.converter.ActivationStatusTypeToStringConverter;
+import com.msnake.cbd.dao.converter.ChangeDirectionTypeToStringConverter;
+import com.msnake.cbd.dao.converter.GameEventTypeToStringConverter;
 import com.msnake.cbd.dao.converter.InstantToLongConverter;
 import com.msnake.cbd.dao.converter.LongToInstantConverter;
+import com.msnake.cbd.dao.converter.NotificationResultStatusTypeToStringConverter;
+import com.msnake.cbd.dao.converter.PredictionResultStatusTypeToStringConverter;
+import com.msnake.cbd.dao.converter.StringToActivationStatusTypeConverter;
+import com.msnake.cbd.dao.converter.StringToChangeDirectionTypeConverter;
+import com.msnake.cbd.dao.converter.StringToGameEventTypeConverter;
+import com.msnake.cbd.dao.converter.StringToNotificationResultStatusTypeConverter;
+import com.msnake.cbd.dao.converter.StringToPredictionResultStatusTypeConverter;
 import com.msnake.cbd.dao.model.entity.BaseEntity;
 import io.r2dbc.spi.ConnectionFactory;
 import lombok.RequiredArgsConstructor;
@@ -40,7 +50,17 @@ public class DatabaseConfig {
         return R2dbcCustomConversions.of(PostgresDialect.INSTANCE,
                 Arrays.asList(
                         new InstantToLongConverter(),
-                        new LongToInstantConverter()
+                        new LongToInstantConverter(),
+                        new ActivationStatusTypeToStringConverter(),
+                        new StringToActivationStatusTypeConverter(),
+                        new ChangeDirectionTypeToStringConverter(),
+                        new StringToChangeDirectionTypeConverter(),
+                        new GameEventTypeToStringConverter(),
+                        new StringToGameEventTypeConverter(),
+                        new NotificationResultStatusTypeToStringConverter(),
+                        new StringToNotificationResultStatusTypeConverter(),
+                        new PredictionResultStatusTypeToStringConverter(),
+                        new StringToPredictionResultStatusTypeConverter()
                 )
         );
     }

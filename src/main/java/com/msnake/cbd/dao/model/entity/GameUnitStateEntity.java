@@ -1,6 +1,6 @@
 package com.msnake.cbd.dao.model.entity;
 
-import com.msnake.cbd.dao.model.type.ActivationStatusTypeDao;
+import com.msnake.cbd.dao.model.type.ActivationStatusType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -59,5 +59,5 @@ public class GameUnitStateEntity extends BaseEntity {
      * Поле БД - status
      */
     @Column("status")
-    private ActivationStatusTypeDao status;
+    private ActivationStatusType status;
 }

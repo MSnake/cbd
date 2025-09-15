@@ -1,6 +1,6 @@
 package com.msnake.cbd.dao.model.type;
 
-public enum ChangeDirectionDao {
+public enum ChangeDirectionType {
     INCREASED,
     DECREASED,
     UNCHANGED,

@@ -1,6 +1,6 @@
 package com.msnake.cbd.dao.jooq.model;
 
-import com.msnake.cbd.dao.model.type.ActivationStatusTypeDao;
+import com.msnake.cbd.dao.model.type.ActivationStatusType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -48,5 +48,5 @@ public class GameUnitStateDaoDto extends BaseDaoDto {
     /**
      * Поле БД - status
      */
-    private ActivationStatusTypeDao status;
+    private ActivationStatusType status;
 }

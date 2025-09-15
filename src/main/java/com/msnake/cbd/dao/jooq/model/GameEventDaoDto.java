@@ -1,7 +1,7 @@
 package com.msnake.cbd.dao.jooq.model;
 
-import com.msnake.cbd.dao.model.type.ActivationStatusTypeDao;
-import com.msnake.cbd.dao.model.type.GameEventTypeDao;
+import com.msnake.cbd.dao.model.type.ActivationStatusType;
+import com.msnake.cbd.dao.model.type.GameEventType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -33,11 +33,11 @@ public class GameEventDaoDto extends BaseDaoDto {
     /**
      * Поле БД - event_type
      */
-    private GameEventTypeDao eventType;
+    private GameEventType eventType;
     /**
      * Поле БД - status
      */
-    private ActivationStatusTypeDao status;
+    private ActivationStatusType status;
     /**
      * Поле БД - start_time
      */

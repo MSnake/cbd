@@ -2,7 +2,7 @@ package com.msnake.cbd.dao.jooq.repository;
 
 import com.msnake.cbd.dao.jooq.model.GameUnitStateDaoDto;
 import com.msnake.cbd.dao.jooq.generated.tables.records.GameUnitsStateRecord;
-import com.msnake.cbd.dao.model.type.ActivationStatusTypeDao;
+import com.msnake.cbd.dao.model.type.ActivationStatusType;
 import io.r2dbc.spi.Row;
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
@@ -40,7 +40,7 @@ public class GameUnitStateRepository extends BaseRepository<GameUnitsStateRecord
         }
         String statusValue = row.get("status", String.class);
         if (Objects.nonNull(statusValue)) {
-            result.setStatus(ActivationStatusTypeDao.valueOf(statusValue));
+            result.setStatus(ActivationStatusType.valueOf(statusValue));
         }
 
         fillBaseEntityFromRow(result, row);

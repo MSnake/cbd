@@ -1,6 +1,6 @@
 package com.msnake.cbd.dao.model.type;
 
-public enum PredictionResultStatusDao {
+public enum PredictionResultStatusType {
     FAILED,
     RIGHT,
     UNKNOWN

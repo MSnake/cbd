@@ -2,7 +2,7 @@ package com.msnake.cbd.dao.jooq.repository;
 
 import com.msnake.cbd.dao.jooq.model.CbMeetingDaoDto;
 import com.msnake.cbd.dao.jooq.generated.tables.records.CbMeetingsRecord;
-import com.msnake.cbd.dao.model.type.ChangeDirectionDao;
+import com.msnake.cbd.dao.model.type.ChangeDirectionType;
 import io.r2dbc.spi.Row;
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
@@ -36,7 +36,7 @@ public class CbMeetingRepository extends BaseRepository<CbMeetingsRecord, CbMeet
         }
         String changeDirectionStringValue = row.get("change_direction", String.class);
         if (Objects.nonNull(changeDirectionStringValue)) {
-            result.setChangeDirection(ChangeDirectionDao.valueOf(changeDirectionStringValue));
+            result.setChangeDirection(ChangeDirectionType.valueOf(changeDirectionStringValue));
         }
 
         fillBaseEntityFromRow(result, row);

@@ -2,8 +2,8 @@ package com.msnake.cbd.dao.jooq.repository;
 
 import com.msnake.cbd.dao.jooq.model.GameEventDaoDto;
 import com.msnake.cbd.dao.jooq.generated.tables.records.GameEventsRecord;
-import com.msnake.cbd.dao.model.type.ActivationStatusTypeDao;
-import com.msnake.cbd.dao.model.type.GameEventTypeDao;
+import com.msnake.cbd.dao.model.type.ActivationStatusType;
+import com.msnake.cbd.dao.model.type.GameEventType;
 import io.r2dbc.spi.Row;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
@@ -37,10 +37,10 @@ public class GameEventRepository extends BaseRepository<GameEventsRecord, GameEv
 
         String eventTypeValue = row.get("event_type", String.class);
         if (Objects.nonNull(eventTypeValue))
-            result.setEventType(GameEventTypeDao.valueOf(eventTypeValue));
+            result.setEventType(GameEventType.valueOf(eventTypeValue));
         String statusValue = row.get("status", String.class);
         if (Objects.nonNull(statusValue))
-            result.setStatus(ActivationStatusTypeDao.valueOf(statusValue));
+            result.setStatus(ActivationStatusType.valueOf(statusValue));
 
         Long startTimeLongValue = row.get("start_time", Long.class);
         if (Objects.nonNull(startTimeLongValue)) {

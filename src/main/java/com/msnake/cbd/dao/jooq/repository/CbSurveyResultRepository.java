@@ -2,9 +2,9 @@ package com.msnake.cbd.dao.jooq.repository;
 
 import com.msnake.cbd.dao.jooq.model.CbSurveyResultDaoDto;
 import com.msnake.cbd.dao.jooq.generated.tables.records.CbSurveyResultsRecord;
-import com.msnake.cbd.dao.model.type.ChangeDirectionDao;
-import com.msnake.cbd.dao.model.type.NotificationResultStatusDao;
-import com.msnake.cbd.dao.model.type.PredictionResultStatusDao;
+import com.msnake.cbd.dao.model.type.ChangeDirectionType;
+import com.msnake.cbd.dao.model.type.NotificationResultStatusType;
+import com.msnake.cbd.dao.model.type.PredictionResultStatusType;
 import io.r2dbc.spi.Row;
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
@@ -35,15 +35,15 @@ public class CbSurveyResultRepository extends BaseRepository<CbSurveyResultsReco
 
         String changeDirectionStringValue = row.get("change_direction", String.class);
         if (Objects.nonNull(changeDirectionStringValue)) {
-            result.setChangeDirection(ChangeDirectionDao.valueOf(changeDirectionStringValue));
+            result.setChangeDirection(ChangeDirectionType.valueOf(changeDirectionStringValue));
         }
         String predictionResultStatusValue = row.get("prediction_result_status", String.class);
         if (Objects.nonNull(predictionResultStatusValue)) {
-            result.setPredictionResultStatus(PredictionResultStatusDao.valueOf(predictionResultStatusValue));
+            result.setPredictionResultStatus(PredictionResultStatusType.valueOf(predictionResultStatusValue));
         }
         String notificationResultStatusValue = row.get("notification_result_status", String.class);
         if (Objects.nonNull(notificationResultStatusValue)) {
-            result.setNotificationResultStatus(NotificationResultStatusDao.valueOf(notificationResultStatusValue));
+            result.setNotificationResultStatus(NotificationResultStatusType.valueOf(notificationResultStatusValue));
         }
 
         fillBaseEntityFromRow(result, row);
