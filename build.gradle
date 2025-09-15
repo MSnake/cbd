@@ -1,0 +1,113 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'nu.studer.jooq' version '8.2' // плагин для генерации jOOQ классов
+}
+
+group = 'com.msnake'
+version = '0.0.1-SNAPSHOT'
+description = 'cbd'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    //implementation 'org.springframework.boot:spring-boot-starter-data-redis-reactive'
+
+    // jOOQ (для генерации SQL; вручную настраиваем для R2DBC)
+    implementation 'org.springframework.boot:spring-boot-starter-jooq'
+    //implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    jooqGenerator 'org.postgresql:postgresql'
+
+    // Liquibase
+    implementation 'org.liquibase:liquibase-core'
+
+    // PostgreSQL драйверы, для корректной работы обязательно implementation
+    implementation 'org.postgresql:postgresql'          // JDBC, нужен для генерации jOOQ и Liquibase
+    implementation 'org.postgresql:r2dbc-postgresql'    // R2DBC, для WebFlux
+
+    // Jackson для JSONB и даты/времени
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // MapStruct
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    // Тестирование
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.projectreactor:reactor-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.annotationProcessorPath = configurations.annotationProcessor
+}
+
+// Чтобы Gradle запускал тесты через JUnit 5 (JUnit Platform), а не через старую систему JUnit 4
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Настройка jOOQ генерации
+def generatedSourcesDir = file("${project.buildDir}/generated-sources/jooq")
+jooq {
+    version = '3.19.25'
+    configurations {
+        main {
+            generateSchemaSourceOnCompilation = false
+
+            // Настройка через jooqConfiguration property
+            generationTool {
+                jdbc {
+                    driver = 'org.postgresql.Driver'
+                    url = 'jdbc:postgresql://localhost:5433/postgres'
+                    user = 'postgres'
+                    password = 'mcsA'
+                }
+                generator {
+                    database {
+                        inputSchema = 'cbd'
+                    }
+
+                    target {
+                        packageName = 'com.msnake.cbd.dao.jooq.generated'
+                        directory = generatedSourcesDir.absolutePath
+                    }
+                }
+            }
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir generatedSourcesDir
+        }
+    }
+}
