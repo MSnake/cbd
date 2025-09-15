@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.SeasonsEntity;
+import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.service.SeasonService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -40,9 +40,9 @@ public class SeasonControllerTest {
         @Test
         void testOk() {
 
-            SeasonsEntity requestDto = createTestRequestDto();
+            SeasonEntity requestDto = createTestRequestDto();
 
-            SeasonsEntity responseDto = createTestResponseDto();
+            SeasonEntity responseDto = createTestResponseDto();
             Mockito.when(service.create(Mockito.any())).thenReturn(Mono.just(responseDto));
 
             mockMvc().post().uri(requestUrl())
@@ -72,8 +72,8 @@ public class SeasonControllerTest {
 
         @Test
         void testOk() {
-            SeasonsEntity requestDto = createTestRequestDto();
-            SeasonsEntity responseDto = createTestResponseDto();
+            SeasonEntity requestDto = createTestRequestDto();
+            SeasonEntity responseDto = createTestResponseDto();
             responseDto.setId(id);
 
             Mockito.when(service.update(Mockito.any())).thenReturn(Mono.just(responseDto));
@@ -105,7 +105,7 @@ public class SeasonControllerTest {
 
         @Test
         void testOk() {
-            SeasonsEntity responseDto = createTestResponseDto();
+            SeasonEntity responseDto = createTestResponseDto();
             responseDto.setId(id);
 
             Mockito.when(service.findById(id)).thenReturn(Mono.just(responseDto));
@@ -133,8 +133,8 @@ public class SeasonControllerTest {
 
         @Test
         void testOk() {
-            SeasonsEntity dto1 = createTestResponseDto();
-            SeasonsEntity dto2 = createTestResponseDto();
+            SeasonEntity dto1 = createTestResponseDto();
+            SeasonEntity dto2 = createTestResponseDto();
             Mockito.when(service.findAll()).thenReturn(Flux.just(dto1, dto2));
 
             mockMvc().get().uri(requestUrl())
@@ -155,8 +155,8 @@ public class SeasonControllerTest {
     }
 
 
-    private SeasonsEntity createTestRequestDto() {
-        return SeasonsEntity.builder()
+    private SeasonEntity createTestRequestDto() {
+        return SeasonEntity.builder()
                 .name("testName")
                 .description("testDescription")
                 .startTime(Instant.now())
@@ -165,8 +165,8 @@ public class SeasonControllerTest {
                 .build();
     }
 
-    private SeasonsEntity createTestResponseDto() {
-        return SeasonsEntity.builder()
+    private SeasonEntity createTestResponseDto() {
+        return SeasonEntity.builder()
                 .name("testName")
                 .description("testDescription")
                 .startTime(Instant.now())

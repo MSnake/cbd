@@ -16,7 +16,7 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table("seasons")
-public class SeasonsEntity extends BaseEntity {
+public class SeasonEntity extends BaseEntity {
 
     /**
      * Поле БД - name

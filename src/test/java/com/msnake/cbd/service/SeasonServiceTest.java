@@ -1,6 +1,6 @@
 package com.msnake.cbd.service;
 
-import com.msnake.cbd.dao.model.entity.SeasonsEntity;
+import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.dao.repository.SeasonR2dbcRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -39,11 +39,11 @@ public class SeasonServiceTest {
 
     @Test
     void testCreate() {
-        SeasonsEntity inputDto = createTestInputDto();
-        SeasonsEntity outputDto = createTestOutputDto();
+        SeasonEntity inputDto = createTestInputDto();
+        SeasonEntity outputDto = createTestOutputDto();
         Mockito.when(repository.save(inputDto)).thenReturn(Mono.just(outputDto));
 
-        Mono<SeasonsEntity> result = service.create(inputDto);
+        Mono<SeasonEntity> result = service.create(inputDto);
 
         StepVerifier.create(result)
                 .expectNext(outputDto)
@@ -52,10 +52,10 @@ public class SeasonServiceTest {
 
     @Test
     void testFindById() {
-        SeasonsEntity dto = createTestOutputDto();
+        SeasonEntity dto = createTestOutputDto();
         Mockito.when(repository.findById(dto.getId())).thenReturn(Mono.just(dto));
 
-        Mono<SeasonsEntity> result = service.findById(dto.getId());
+        Mono<SeasonEntity> result = service.findById(dto.getId());
 
         StepVerifier.create(result)
                 .expectNext(dto)
@@ -64,18 +64,18 @@ public class SeasonServiceTest {
 
     @Test
     void testFindAll() {
-        SeasonsEntity dto = createTestOutputDto();
+        SeasonEntity dto = createTestOutputDto();
         Mockito.when(repository.findAll()).thenReturn(Flux.just(dto));
 
-        Flux<SeasonsEntity> result = service.findAll();
+        Flux<SeasonEntity> result = service.findAll();
 
         StepVerifier.create(result)
                 .expectNext(dto)
                 .verifyComplete();
     }
 
-    private SeasonsEntity createTestInputDto() {
-        return SeasonsEntity.builder()
+    private SeasonEntity createTestInputDto() {
+        return SeasonEntity.builder()
                 .name("testName")
                 .description("testDescription")
                 .startTime(Instant.now())
@@ -84,8 +84,8 @@ public class SeasonServiceTest {
                 .build();
     }
 
-    private SeasonsEntity createTestOutputDto() {
-        return SeasonsEntity.builder()
+    private SeasonEntity createTestOutputDto() {
+        return SeasonEntity.builder()
                 .name("testName")
                 .description("testDescription")
                 .startTime(Instant.now())

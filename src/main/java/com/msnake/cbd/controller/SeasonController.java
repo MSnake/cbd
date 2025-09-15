@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.SeasonsEntity;
+import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.service.SeasonService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,23 +23,23 @@ public class SeasonController {
     private final SeasonService service;
 
     @PostMapping
-    public Mono<SeasonsEntity> create(@RequestBody SeasonsEntity dto) {
+    public Mono<SeasonEntity> create(@RequestBody SeasonEntity dto) {
         return service.create(dto);
     }
 
     @PutMapping("/{id}")
-    public Mono<SeasonsEntity> update(@PathVariable UUID id, @RequestBody SeasonsEntity dto) {
+    public Mono<SeasonEntity> update(@PathVariable UUID id, @RequestBody SeasonEntity dto) {
         dto.setId(id);
         return service.update(dto);
     }
 
     @GetMapping("/{id}")
-    public Mono<SeasonsEntity> getById(@PathVariable UUID id) {
+    public Mono<SeasonEntity> getById(@PathVariable UUID id) {
         return service.findById(id);
     }
 
     @GetMapping
-    public Flux<SeasonsEntity> getAll() {
+    public Flux<SeasonEntity> getAll() {
         return service.findAll();
     }
 }

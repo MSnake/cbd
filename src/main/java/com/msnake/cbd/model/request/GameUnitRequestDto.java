@@ -1,0 +1,69 @@
+package com.msnake.cbd.model.request;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.UUID;
+
+@Getter
+@Setter
+@NoArgsConstructor
+public class GameUnitRequestDto implements RequestEntity {
+    /**
+     * Название игровой единицы
+     */
+    private String name;
+    /**
+     * Описание игровой единицы
+     */
+    private String description;
+    /**
+     * Идентификатор записи сезона
+     */
+    private UUID seasonId;
+    /**
+     * Зона размещения(начинается с 1)
+     */
+    private Integer placementArea;
+    /**
+     * Сложность игровой единицы(начинается с 1)
+     */
+    private Integer rank;
+    /**
+     * Порядок размещения
+     */
+    private Integer lineOrdering;
+    /**
+     * Стоимость покупки
+     */
+    private Long baseCost;
+    /**
+     * Множитель увеличения стоимости улучшения
+     */
+    private Integer upgradeCostRate;
+    /**
+     * Базовый показатель времени перезарядки улучшения в секундах
+     */
+    private Integer baseUpgradeCoolDown;
+    /**
+     * Множитель увеличения времени перезарядки улучшения в секундах
+     */
+    private Integer upgradeCoolDownRate;
+    /**
+     * Базовый доход
+     */
+    private Long baseIncome;
+    /**
+     * Множитель увеличения дохода
+     */
+    private Integer incomeRate;
+    /**
+     * Базовый показатель времени перезарядки выплаты дохода в секундах
+     */
+    private Integer baseIncomeCoolDown;
+    /**
+     * Множитель увеличения времени перезарядки выплаты дохода
+     */
+    private Integer incomeCoolDownRate;
+}
