@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+logging:
+  level:
+    root: info
+    org.springframework: info
+    com.msnake.cbd: info
+
+spring:
+  webflux:
+    base-path: /cbd
+  application:
+    name: cbd
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog-master.xml

@@ -1,0 +1,79 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.1-create_table-game_units" author="ashigaev">
+        <comment>Данные об игровых единицах</comment>
+        <createTable tableName="game_units">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)" remarks="Название игровой единицы">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="varchar" remarks="Описание игровой единицы">
+                <constraints nullable="true"/>
+            </column>
+            <column name="season_id" type="uuid" remarks="Идентификатор записи сезона из seasons">
+                <constraints nullable="false"/>
+            </column>
+            <column name="placement_area" type="int" remarks="Зона размещения(начинается с 1)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rank" type="int" remarks="Сложность игровой единицы(начинается с 1)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="line_ordering" type="int" remarks="Порядок размещения">
+                <constraints nullable="true"/>
+            </column>
+            <column name="base_cost" type="bigint" remarks="Стоимость покупки">
+                <constraints nullable="false"/>
+            </column>
+            <column name="upgrade_cost_rate" type="int" remarks="Множитель увеличения стоимости улучшения">
+                <constraints nullable="false"/>
+            </column>
+            <column name="base_upgrade_cool_down" type="int"
+                    remarks="Базовый показатель времени перезарядки улучшения в секундах">
+                <constraints nullable="false"/>
+            </column>
+            <column name="upgrade_cool_down_rate" type="int"
+                    remarks="Множитель увеличения времени перезарядки улучшения в секундах">
+                <constraints nullable="false"/>
+            </column>
+            <column name="base_income" type="bigint" remarks="Базовый доход">
+                <constraints nullable="false"/>
+            </column>
+            <column name="income_rate" type="int" remarks="Множитель увеличения дохода">
+                <constraints nullable="false"/>
+            </column>
+            <column name="base_income_cool_down" type="int"
+                    remarks="Базовый показатель времени перезарядки выплаты дохода в секундах">
+                <constraints nullable="false"/>
+            </column>
+            <column name="income_cool_down_rate" type="int"
+                    remarks="Множитель увеличения времени перезарядки выплаты дохода">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="game_units" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+

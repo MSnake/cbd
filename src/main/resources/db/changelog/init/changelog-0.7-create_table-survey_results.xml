@@ -1,0 +1,58 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.7-create_table-cb_survey_results" author="ashigaev">
+        <comment>Данные о результатах опроса по изменению процентной ставки Центробанком</comment>
+        <createTable tableName="cb_survey_results">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_id" type="varchar(255)" remarks="Идентификатор игрока/клиента">
+                <constraints nullable="false"/>
+            </column>
+            <column name="season_id" type="uuid" remarks="Идентификатор записи сезона из seasons">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cb_meeting_id" type="uuid"
+                    remarks="Идентификатор записи заседания Центробанка из cb_meetings">
+                <constraints nullable="false"/>
+            </column>
+            <column name="change_direction" type="varchar(36)"
+                    remarks="Направление изменения ставки Центробанка. Справочник Enum текущего сервиса">
+                <constraints nullable="false"/>
+            </column>
+            <column name="change_rate" type="int" remarks="Величина изменения. Записывается в базисных пунктах">
+                <constraints nullable="true"/>
+            </column>
+            <column name="prediction_result_status" type="varchar(36)"
+                    remarks="Статус результата голосования игрока. Справочник Enum текущего сервиса">
+                <constraints nullable="false"/>
+            </column>
+            <column name="notification_result_status" type="varchar(36)"
+                    remarks="Статус оповещения игрока о результатах его голосования. Справочник Enum текущего сервиса">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="cb_survey_results" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+

@@ -1,0 +1,54 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.8-create_table-players_info" author="ashigaev">
+        <comment>Данные об игроках</comment>
+        <createTable tableName="players_info">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_id" type="varchar(255)" remarks="Идентификатор игрока/клиента">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name" type="varchar(255)" remarks="Имя">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_name" type="varchar(255)" remarks="Фамилия">
+                <constraints nullable="true"/>
+            </column>
+            <column name="middle_name" type="varchar(255)" remarks="Отчество">
+                <constraints nullable="true"/>
+            </column>
+            <column name="full_name" type="varchar(1024)" remarks="Полное имя">
+                <constraints nullable="true"/>
+            </column>
+            <column name="nickname" type="varchar(255)" remarks="Никнейм">
+                <constraints nullable="true"/>
+            </column>
+            <column name="email" type="varchar(255)" remarks="Электронная почта">
+                <constraints nullable="true"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="players_info" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+

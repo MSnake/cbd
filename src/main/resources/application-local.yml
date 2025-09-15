@@ -1,0 +1,14 @@
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5433/postgres?currentSchema=cbd
+    username: postgres
+    password: postgres
+
+app:
+  init-data-source:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    schema: cbd
+    connection-init-sql: CREATE SCHEMA IF NOT EXISTS "cbd";

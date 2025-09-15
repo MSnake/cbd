@@ -1,0 +1,57 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.5-create_table-game_events" author="ashigaev">
+        <comment>Данные об игровых событиях</comment>
+        <createTable tableName="game_events">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)" remarks="Название события">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="varchar" remarks="Описание события">
+                <constraints nullable="true"/>
+            </column>
+            <column name="season_id" type="uuid" remarks="Идентификатор записи сезона из seasons">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_type" type="varchar(36)" remarks="Тип события. Справочник Enum текущего сервиса">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(36)" remarks="Статус. Справочник Enum текущего сервиса">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="bigint" remarks="Время начала события (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="bigint" remarks="Время окончания события (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="json_data" type="jsonb" remarks="Данные о событии в json формате">
+                <constraints nullable="true"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="game_events" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+

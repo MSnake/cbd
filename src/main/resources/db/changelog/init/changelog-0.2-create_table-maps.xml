@@ -1,0 +1,48 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.2-create_table-maps" author="ashigaev">
+        <comment>Данные о картах</comment>
+        <createTable tableName="maps">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)" remarks="Название карты">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="varchar" remarks="Описание карты">
+                <constraints nullable="true"/>
+            </column>
+            <column name="season_id" type="uuid" remarks="Идентификатор записи сезона из seasons">
+                <constraints nullable="false"/>
+            </column>
+            <column name="areas_count" type="int" remarks="Количество зон на карте(начинается с 1)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="json_data" type="jsonb" remarks="Данные карты в json формате">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="maps" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+

@@ -1,0 +1,46 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.6-create_table-cb_meetings" author="ashigaev">
+        <comment>Данные о заседаниях Центробанка</comment>
+        <createTable tableName="cb_meetings">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="meeting_time" type="bigint" remarks="Время заседания (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reward" type="bigint" remarks="Награда">
+                <constraints nullable="false"/>
+            </column>
+            <column name="change_direction" type="varchar(36)"
+                    remarks="Направление изменения ставки Центробанка. Справочник Enum текущего сервиса">
+                <constraints nullable="true"/>
+            </column>
+            <column name="change_rate" type="int" remarks="Величина изменения. Записывается в базисных пунктах">
+                <constraints nullable="true"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="cb_meetings" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+

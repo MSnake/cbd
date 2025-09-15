@@ -1,0 +1,58 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="changelog-0.4-create_table-game_units_state" author="ashigaev">
+        <comment>Данные о состоянии игровых единиц каждого игрока</comment>
+        <createTable tableName="game_units_state">
+            <column name="id" type="uuid" remarks="Идентификатор записи">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_id" type="varchar(255)" remarks="Идентификатор игрока/клиента">
+                <constraints nullable="false"/>
+            </column>
+            <column name="season_id" type="uuid" remarks="Идентификатор записи сезона из seasons">
+                <constraints nullable="false"/>
+            </column>
+            <column name="game_unit_id" type="uuid" remarks="Идентификатор записи игровой единицы из game_units">
+                <constraints nullable="false"/>
+            </column>
+            <column name="level" type="int" remarks="Уровень игровой единицы(начинается с 1)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="bigint" remarks="Сумма вложений">
+                <constraints nullable="false"/>
+            </column>
+            <column name="earning" type="bigint" remarks="Доход">
+                <constraints nullable="false"/>
+            </column>
+            <column name="level_up_time" type="bigint"
+                    remarks="Время (UNIX время в миллисекундах) когда можно повысить уровень">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(36)" remarks="Статус. Справочник Enum текущего сервиса">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время создания записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_user" type="varchar(255)" remarks="Идентификатор пользователя, который создал запись">
+                <constraints nullable="true"/>
+            </column>
+            <column name="last_modify_time" type="bigint" defaultValueComputed="${now}"
+                    remarks="Время изменения записи (UNIX время в миллисекундах)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modify_user" type="varchar(255)"
+                    remarks="Идентификатор пользователя, который изменял запись">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="game_units_state" cascadeConstraints="true"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+
