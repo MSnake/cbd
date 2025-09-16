@@ -1,6 +1,8 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.CbMeetingEntity;
+import com.msnake.cbd.mapper.CbMeetingMapper;
+import com.msnake.cbd.model.request.CbMeetingRequestDto;
+import com.msnake.cbd.model.response.CbMeetingResponseDto;
 import com.msnake.cbd.service.CbMeetingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -21,25 +22,28 @@ import java.util.UUID;
 public class CbMeetingController {
 
     private final CbMeetingService service;
+    private final CbMeetingMapper mapper;
 
     @PostMapping
-    public Mono<CbMeetingEntity> create(@RequestBody CbMeetingEntity dto) {
-        return service.create(dto);
+    public Mono<CbMeetingResponseDto> create(@RequestBody CbMeetingRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto))
+                .flatMap(service::create)
+                .map(mapper::entityToResponseDto);
     }
 
     @PutMapping("/{id}")
-    public Mono<CbMeetingEntity> update(@PathVariable UUID id, @RequestBody CbMeetingEntity dto) {
-        dto.setId(id);
-        return service.update(dto);
+    public Mono<CbMeetingResponseDto> update(@PathVariable UUID id, @RequestBody CbMeetingRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto, id))
+                .flatMap(service::update)
+                .map(mapper::entityToResponseDto);
     }
 
     @GetMapping("/{id}")
-    public Mono<CbMeetingEntity> getById(@PathVariable UUID id) {
-        return service.findById(id);
-    }
-
-    @GetMapping
-    public Flux<CbMeetingEntity> getAll() {
-        return service.findAll();
+    public Mono<CbMeetingResponseDto> getById(@PathVariable UUID id) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.findById(id))
+                .map(mapper::entityToResponseDto);
     }
 }

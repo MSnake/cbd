@@ -1,6 +1,8 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.PlayerInfoEntity;
+import com.msnake.cbd.mapper.PlayerInfoMapper;
+import com.msnake.cbd.model.request.PlayerInfoRequestDto;
+import com.msnake.cbd.model.response.PlayerInfoResponseDto;
 import com.msnake.cbd.service.PlayerInfoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -21,25 +22,28 @@ import java.util.UUID;
 public class PlayerInfoController {
 
     private final PlayerInfoService service;
+    private final PlayerInfoMapper mapper;
 
     @PostMapping
-    public Mono<PlayerInfoEntity> create(@RequestBody PlayerInfoEntity dto) {
-        return service.create(dto);
+    public Mono<PlayerInfoResponseDto> create(@RequestBody PlayerInfoRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto))
+                .flatMap(service::create)
+                .map(mapper::entityToResponseDto);
     }
 
     @PutMapping("/{id}")
-    public Mono<PlayerInfoEntity> update(@PathVariable UUID id, @RequestBody PlayerInfoEntity dto) {
-        dto.setId(id);
-        return service.update(dto);
+    public Mono<PlayerInfoResponseDto> update(@PathVariable UUID id, @RequestBody PlayerInfoRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto, id))
+                .flatMap(service::update)
+                .map(mapper::entityToResponseDto);
     }
 
     @GetMapping("/{id}")
-    public Mono<PlayerInfoEntity> getById(@PathVariable UUID id) {
-        return service.findById(id);
-    }
-
-    @GetMapping
-    public Flux<PlayerInfoEntity> getAll() {
-        return service.findAll();
+    public Mono<PlayerInfoResponseDto> getById(@PathVariable UUID id) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.findById(id))
+                .map(mapper::entityToResponseDto);
     }
 }

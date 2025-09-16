@@ -1,6 +1,8 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
+import com.msnake.cbd.mapper.GameUnitStateMapper;
+import com.msnake.cbd.model.request.GameUnitStateRequestDto;
+import com.msnake.cbd.model.response.GameUnitStateResponseDto;
 import com.msnake.cbd.service.GameUnitStateService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -21,25 +22,28 @@ import java.util.UUID;
 public class GameUnitStateController {
 
     private final GameUnitStateService service;
+    private final GameUnitStateMapper mapper;
 
     @PostMapping
-    public Mono<GameUnitStateEntity> create(@RequestBody GameUnitStateEntity dto) {
-        return service.create(dto);
+    public Mono<GameUnitStateResponseDto> create(@RequestBody GameUnitStateRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto))
+                .flatMap(service::create)
+                .map(mapper::entityToResponseDto);
     }
 
     @PutMapping("/{id}")
-    public Mono<GameUnitStateEntity> update(@PathVariable UUID id, @RequestBody GameUnitStateEntity dto) {
-        dto.setId(id);
-        return service.update(dto);
+    public Mono<GameUnitStateResponseDto> update(@PathVariable UUID id, @RequestBody GameUnitStateRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto, id))
+                .flatMap(service::update)
+                .map(mapper::entityToResponseDto);
     }
 
     @GetMapping("/{id}")
-    public Mono<GameUnitStateEntity> getById(@PathVariable UUID id) {
-        return service.findById(id);
-    }
-
-    @GetMapping
-    public Flux<GameUnitStateEntity> getAll() {
-        return service.findAll();
+    public Mono<GameUnitStateResponseDto> getById(@PathVariable UUID id) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.findById(id))
+                .map(mapper::entityToResponseDto);
     }
 }

@@ -1,6 +1,8 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.CbSurveyResultEntity;
+import com.msnake.cbd.mapper.CbSurveyResultMapper;
+import com.msnake.cbd.model.request.CbSurveyResultRequestDto;
+import com.msnake.cbd.model.response.CbSurveyResultResponseDto;
 import com.msnake.cbd.service.CbSurveyResultService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -21,25 +22,28 @@ import java.util.UUID;
 public class CbSurveyResultController {
 
     private final CbSurveyResultService service;
+    private final CbSurveyResultMapper mapper;
 
     @PostMapping
-    public Mono<CbSurveyResultEntity> create(@RequestBody CbSurveyResultEntity dto) {
-        return service.create(dto);
+    public Mono<CbSurveyResultResponseDto> create(@RequestBody CbSurveyResultRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto))
+                .flatMap(service::create)
+                .map(mapper::entityToResponseDto);
     }
 
     @PutMapping("/{id}")
-    public Mono<CbSurveyResultEntity> update(@PathVariable UUID id, @RequestBody CbSurveyResultEntity dto) {
-        dto.setId(id);
-        return service.update(dto);
+    public Mono<CbSurveyResultResponseDto> update(@PathVariable UUID id, @RequestBody CbSurveyResultRequestDto requestDto) {
+        return Mono.deferContextual(Mono::just)
+                .map(ctx -> mapper.requestDtoToEntity(requestDto, id))
+                .flatMap(service::update)
+                .map(mapper::entityToResponseDto);
     }
 
     @GetMapping("/{id}")
-    public Mono<CbSurveyResultEntity> getById(@PathVariable UUID id) {
-        return service.findById(id);
-    }
-
-    @GetMapping
-    public Flux<CbSurveyResultEntity> getAll() {
-        return service.findAll();
+    public Mono<CbSurveyResultResponseDto> getById(@PathVariable UUID id) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.findById(id))
+                .map(mapper::entityToResponseDto);
     }
 }
