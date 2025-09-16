@@ -20,6 +20,10 @@ public class ExceptionJSONInfo {
      */
     private String message;
     /**
+     * Сообщение об ошибке для пользователя.
+     */
+    private String userMessage;
+    /**
      * Сокращенный стек исключения
      *
      */
@@ -31,8 +35,20 @@ public class ExceptionJSONInfo {
      * @param throwable исключение
      */
     public ExceptionJSONInfo(Throwable throwable) {
-        message = throwable.getMessage();
-        exception = throwable.getClass().getName();
-        stackTrace = throwable.getStackTrace();
+        this.message = throwable.getMessage();
+        this.exception = throwable.getClass().getName();
+        this.stackTrace = throwable.getStackTrace();
+    }
+
+    /**
+     * Представление исключения для передачи в UI.
+     *
+     * @param throwable исключение
+     */
+    public ExceptionJSONInfo(Throwable throwable, String userMessage) {
+        this.message = throwable.getMessage();
+        this.exception = throwable.getClass().getName();
+        this.stackTrace = throwable.getStackTrace();
+        this.userMessage = userMessage;
     }
 }
