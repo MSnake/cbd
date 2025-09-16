@@ -8,6 +8,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
+import java.util.Objects;
 import java.util.UUID;
 
 @Mapper(componentModel = "spring",
@@ -28,6 +29,14 @@ public interface CbSurveyResultMapper extends BaseMapper {
     default CbSurveyResultEntity requestDtoToEntity(CbSurveyResultRequestDto dto, UUID id) {
         CbSurveyResultEntity entity = requestDtoToEntity(dto);
         entity.setId(id);
+        return entity;
+    }
+
+    default CbSurveyResultEntity requestDtoToEntity(CbSurveyResultRequestDto dto, String playerId) {
+        CbSurveyResultEntity entity = requestDtoToEntity(dto);
+        if (Objects.isNull(entity.getPlayerId())) {
+            entity.setPlayerId(playerId);
+        }
         return entity;
     }
 }

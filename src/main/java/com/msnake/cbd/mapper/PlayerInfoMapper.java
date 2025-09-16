@@ -8,6 +8,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
+import java.util.Objects;
 import java.util.UUID;
 
 @Mapper(componentModel = "spring",
@@ -28,6 +29,14 @@ public interface PlayerInfoMapper extends BaseMapper {
     default PlayerInfoEntity requestDtoToEntity(PlayerInfoRequestDto dto, UUID id) {
         PlayerInfoEntity entity = requestDtoToEntity(dto);
         entity.setId(id);
+        return entity;
+    }
+
+    default PlayerInfoEntity requestDtoToEntity(PlayerInfoRequestDto dto, String playerId) {
+        PlayerInfoEntity entity = requestDtoToEntity(dto);
+        if (Objects.isNull(entity.getPlayerId())) {
+            entity.setPlayerId(playerId);
+        }
         return entity;
     }
 }
