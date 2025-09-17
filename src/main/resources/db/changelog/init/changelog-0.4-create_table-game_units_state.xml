@@ -26,6 +26,13 @@
             <column name="earning" type="bigint" remarks="Доход">
                 <constraints nullable="false"/>
             </column>
+            <column name="earning_time" type="bigint"
+                    remarks="Время (UNIX время в миллисекундах) когда можно собрать награду">
+                <constraints nullable="false"/>
+            </column>
+            <column name="level_up_cost" type="bigint" remarks="Стоимость повышения уровня">
+                <constraints nullable="false"/>
+            </column>
             <column name="level_up_time" type="bigint"
                     remarks="Время (UNIX время в миллисекундах) когда можно повысить уровень">
                 <constraints nullable="false"/>

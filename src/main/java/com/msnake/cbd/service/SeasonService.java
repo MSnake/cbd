@@ -3,13 +3,21 @@ package com.msnake.cbd.service;
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.dao.repository.SeasonR2dbcRepository;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 import java.util.UUID;
 
 @Service
 public class SeasonService extends BaseService<SeasonEntity, UUID> {
 
+    private final SeasonR2dbcRepository repository;
+
     public SeasonService(SeasonR2dbcRepository repository) {
         super(repository);
+        this.repository = repository;
+    }
+
+    public Flux<SeasonEntity> findAllActive() {
+        return repository.findAllByActive(true);
     }
 }
