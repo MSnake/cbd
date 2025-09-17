@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -44,6 +45,13 @@ public class SeasonController {
     public Mono<SeasonResponseDto> getById(@PathVariable UUID id) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> service.findById(id))
+                .map(mapper::entityToResponseDto);
+    }
+
+    @GetMapping("/active")
+    public Flux<SeasonResponseDto> getActiveSeason() {
+        return Mono.deferContextual(Mono::just)
+                .flatMapMany(ctx -> service.findAllActive())
                 .map(mapper::entityToResponseDto);
     }
 }

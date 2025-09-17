@@ -1,6 +1,7 @@
 package com.msnake.cbd.controller;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
+import com.msnake.cbd.mapper.SeasonMapperImpl;
 import com.msnake.cbd.service.SeasonService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -21,7 +22,7 @@ import java.util.UUID;
 
 @DisplayName("Класс SeasonController")
 @WebFluxTest(SeasonController.class)
-@ContextConfiguration(classes = {SeasonController.class})
+@ContextConfiguration(classes = {SeasonController.class, SeasonMapperImpl.class})
 public class SeasonControllerTest {
 
     @Autowired
@@ -128,14 +129,14 @@ public class SeasonControllerTest {
     }
 
     @Nested
-    @DisplayName("Получение всех сезонов")
-    class GetAll {
+    @DisplayName("Получение всех активных сезонов")
+    class GetAllActive {
 
         @Test
         void testOk() {
             SeasonEntity dto1 = createTestResponseDto();
             SeasonEntity dto2 = createTestResponseDto();
-            Mockito.when(service.findAll()).thenReturn(Flux.just(dto1, dto2));
+            Mockito.when(service.findAllActive()).thenReturn(Flux.just(dto1, dto2));
 
             mockMvc().get().uri(requestUrl())
                     .header(HttpHeaders.ACCEPT, ACCEPT_VALUE)
@@ -150,7 +151,7 @@ public class SeasonControllerTest {
         }
 
         public String requestUrl() {
-            return BASE_PATH + "/seasons";
+            return BASE_PATH + "/seasons/active";
         }
     }
 
