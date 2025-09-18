@@ -2,14 +2,30 @@ package com.msnake.cbd.service;
 
 import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.repository.GameUnitR2dbcRepository;
+import com.msnake.cbd.exception.NotFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class GameUnitService extends BaseService<GameUnitEntity, UUID> {
 
+    private final GameUnitR2dbcRepository repository;
+
     public GameUnitService(GameUnitR2dbcRepository repository) {
         super(repository);
+        this.repository = repository;
+    }
+
+    public Mono<GameUnitEntity> getGameUnitBySeason(UUID id, UUID seasonId) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> repository.findByIdAndSeasonId(id, seasonId))
+                .switchIfEmpty(Mono.error(new NotFoundException("Not found game unit with id = " + id + " and seasonId = " + seasonId,
+                        "Игровая единица с заданным идентификатором игровой единицы и идентификатором сезона не найдена")))
+                .doOnSuccess(it -> log.debug("Успешное получение игровой единицы из БД по идентификатору {} и идентификатору сезона {}", id, seasonId))
+                .doOnError(it -> log.debug("Произошла ошибка при поиске игровой единицы в БД по идентификатору {} и идентификатору сезона {}", id, seasonId, it));
     }
 }

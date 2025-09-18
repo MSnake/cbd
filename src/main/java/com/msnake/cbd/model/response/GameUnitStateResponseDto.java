@@ -41,6 +41,14 @@ public class GameUnitStateResponseDto implements ResponseEntity {
      */
     private Long earning;
     /**
+     * Время в UTC когда можно когда можно получить награду
+     */
+    private Instant earningTime;
+    /**
+     * Стоимость повышения уровня
+     */
+    private Long levelUpCost;
+    /**
      * Время в UTC когда можно повысить уровень
      */
     private Instant levelUpTime;

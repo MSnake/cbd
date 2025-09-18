@@ -1,0 +1,30 @@
+package com.msnake.cbd.controller;
+
+import com.msnake.cbd.service.GameProcessService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Mono;
+
+import java.util.UUID;
+
+import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
+
+@RestController
+@RequestMapping("/api/v1/game/process")
+@RequiredArgsConstructor
+public class GameProcessController {
+
+    private final GameProcessService service;
+
+    @PostMapping("/season/{seasonId}/unit/{unitId}/buy")
+    public Mono<Void> buyUnit(@PathVariable UUID seasonId, @PathVariable UUID unitId,
+                              @RequestHeader MultiValueMap<String, String> httpHeaders) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.buyUnit(createPlatformHeader(httpHeaders).getPlayerId(), seasonId, unitId));
+    }
+}
