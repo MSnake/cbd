@@ -34,6 +34,7 @@ dependencies {
 
     // Liquibase
     implementation 'org.liquibase:liquibase-core'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 
     // PostgreSQL драйверы, для корректной работы обязательно implementation
     implementation 'org.postgresql:postgresql'          // JDBC, нужен для генерации jOOQ и Liquibase

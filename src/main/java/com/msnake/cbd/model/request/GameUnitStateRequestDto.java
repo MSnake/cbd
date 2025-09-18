@@ -37,6 +37,10 @@ public class GameUnitStateRequestDto implements RequestEntity {
      */
     private Long earning;
     /**
+     * Время перезарядки выплаты дохода в секундах
+     */
+    private Integer earningCoolDown;
+    /**
      * Время в UTC когда можно когда можно получить награду
      */
     private Instant earningTime;
@@ -44,6 +48,10 @@ public class GameUnitStateRequestDto implements RequestEntity {
      * Стоимость повышения уровня
      */
     private Long levelUpCost;
+    /**
+     * Время перезарядки повышения уровня в секундах
+     */
+    private Integer levelUpCoolDown;
     /**
      * Время в UTC когда можно повысить уровень
      */

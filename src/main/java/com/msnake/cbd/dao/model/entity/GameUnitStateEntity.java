@@ -51,6 +51,11 @@ public class GameUnitStateEntity extends BaseEntity {
     @Column("earning")
     private Long earning;
     /**
+     * Поле БД - earning_cool_down
+     */
+    @Column("earning_cool_down")
+    private Integer earningCoolDown;
+    /**
      * Поле БД - earning_time
      */
     @Column("earning_time")
@@ -60,6 +65,11 @@ public class GameUnitStateEntity extends BaseEntity {
      */
     @Column("level_up_cost")
     private Long levelUpCost;
+    /**
+     * Поле БД - level_up_cool_down
+     */
+    @Column("level_up_cool_down")
+    private Integer levelUpCoolDown;
     /**
      * Поле БД - level_up_time
      */

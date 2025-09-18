@@ -26,11 +26,19 @@
             <column name="earning" type="bigint" remarks="Доход">
                 <constraints nullable="false"/>
             </column>
+            <column name="earning_cool_down" type="int"
+                    remarks="Показатель времени перезарядки выплаты дохода в секундах">
+                <constraints nullable="false"/>
+            </column>
             <column name="earning_time" type="bigint"
                     remarks="Время (UNIX время в миллисекундах) когда можно получить награду">
                 <constraints nullable="false"/>
             </column>
             <column name="level_up_cost" type="bigint" remarks="Стоимость повышения уровня">
+                <constraints nullable="false"/>
+            </column>
+            <column name="level_up_cool_down" type="int"
+                    remarks="Показатель времени перезарядки повышения уровня в секундах">
                 <constraints nullable="false"/>
             </column>
             <column name="level_up_time" type="bigint"

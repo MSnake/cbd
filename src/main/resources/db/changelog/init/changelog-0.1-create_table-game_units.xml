@@ -29,15 +29,15 @@
             <column name="base_cost" type="bigint" remarks="Стоимость покупки">
                 <constraints nullable="false"/>
             </column>
-            <column name="upgrade_cost_rate" type="int" remarks="Множитель увеличения стоимости улучшения">
+            <column name="upgrade_cost_rate" type="int" remarks="Множитель увеличения стоимости повышения уровня">
                 <constraints nullable="false"/>
             </column>
             <column name="base_upgrade_cool_down" type="int"
-                    remarks="Базовый показатель времени перезарядки улучшения в секундах">
+                    remarks="Базовый показатель времени перезарядки повышения уровня в секундах">
                 <constraints nullable="false"/>
             </column>
             <column name="upgrade_cool_down_rate" type="int"
-                    remarks="Множитель увеличения времени перезарядки улучшения в секундах">
+                    remarks="Множитель увеличения времени перезарядки повышения уровня">
                 <constraints nullable="false"/>
             </column>
             <column name="base_income" type="bigint" remarks="Базовый доход">
