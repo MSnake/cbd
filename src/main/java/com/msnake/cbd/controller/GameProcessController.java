@@ -27,4 +27,11 @@ public class GameProcessController {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> service.buyUnit(createPlatformHeader(httpHeaders).getPlayerId(), seasonId, unitId));
     }
+
+    @PostMapping("/season/{seasonId}/unit/{unitId}/state/level/up")
+    public Mono<Void> levelUpUnit(@PathVariable UUID seasonId, @PathVariable UUID unitId,
+                                  @RequestHeader MultiValueMap<String, String> httpHeaders) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.levelUpGameUnitState(createPlatformHeader(httpHeaders).getPlayerId(), seasonId, unitId));
+    }
 }

@@ -3,6 +3,8 @@ package com.msnake.cbd.service;
 import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
 import com.msnake.cbd.dao.repository.GameUnitStateR2dbcRepository;
+import com.msnake.cbd.exception.NotFoundException;
+import com.msnake.cbd.mapper.function.GameUnitStateLevelUpMapper;
 import com.msnake.cbd.mapper.GameUnitStateMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,18 +17,44 @@ import java.util.UUID;
 public class GameUnitStateService extends BaseService<GameUnitStateEntity, UUID> {
     private final GameUnitStateR2dbcRepository repository;
     private final GameUnitStateMapper mapper;
+    private final GameUnitStateLevelUpMapper levelUpMapper;
+    private final GameUnitService gameUnitService;
 
-    public GameUnitStateService(GameUnitStateR2dbcRepository repository, GameUnitStateMapper mapper) {
+    public GameUnitStateService(GameUnitStateR2dbcRepository repository, GameUnitStateMapper mapper,
+                                GameUnitStateLevelUpMapper levelUpMapper, GameUnitService gameUnitService) {
         super(repository);
         this.repository = repository;
         this.mapper = mapper;
+        this.levelUpMapper = levelUpMapper;
+        this.gameUnitService = gameUnitService;
     }
 
     public Mono<GameUnitStateEntity> createByGameUnit(String playerId, UUID seasonId, GameUnitEntity gameUnit) {
         return Mono.deferContextual(Mono::just)
                 .map(ctx -> mapper.gameUnitToNewEntity(gameUnit, playerId, seasonId))
                 .flatMap(this::create)
-                .doOnSuccess(it -> log.debug("Успешное добавление игровой единицы с идентификатором {} для игрока {} в сезоне с идентификатором {}", gameUnit.getId(), playerId, seasonId))
-                .doOnError(error -> log.debug("Произошла ошибка при добавлении игровой единицы с идентификатором {} для игрока {} в сезоне с идентификатором {}", gameUnit.getId(), playerId, seasonId, error));
+                .doOnSuccess(it -> log.debug("Успешное добавление игровой единицы с идентификатором {} для игрока {} " +
+                        "в сезоне с идентификатором {}", gameUnit.getId(), playerId, seasonId))
+                .doOnError(error -> log.debug("Произошла ошибка при добавлении игровой единицы с идентификатором {} " +
+                        "для игрока {} в сезоне с идентификатором {}", gameUnit.getId(), playerId, seasonId, error));
+    }
+
+    public Mono<GameUnitStateEntity> getBySeasonAndUnitForPlayer(String playerId, UUID seasonId, UUID unitId) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> repository.findByPlayerIdAndSeasonIdAndGameUnitId(playerId, seasonId, unitId))
+                .switchIfEmpty(Mono.error(new NotFoundException("Not found game unit state with unit id = " + unitId +
+                        " and season id = " + seasonId + " for player id = " + playerId,
+                        "Состояние игровой единицы с заданным идентификатором игровой единицы, идентификатором сезона для игрока не найдена")))
+                .doOnSuccess(it -> log.debug("Успешное получение состояния игровой единицы из БД по идентификатору " +
+                        "игровой единицы {}, идентификатору сезона {} и идентификатору игрока {}", unitId, seasonId, playerId))
+                .doOnError(it -> log.debug("Произошла ошибка при поиске состояния игровой единицы в БД по идентификатору " +
+                        "игровой единицы {}, идентификатору сезона {} и идентификатору игрока {}", unitId, seasonId, playerId, it));
+    }
+
+    public Mono<GameUnitStateEntity> levelUp(GameUnitStateEntity sourceGameUnitState) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> gameUnitService.getGameUnitBySeason(sourceGameUnitState.getGameUnitId(), sourceGameUnitState.getSeasonId()))
+                .map(gameUnit -> levelUpMapper.toNextLevelEntity(sourceGameUnitState, gameUnit))
+                .flatMap(this::update);
     }
 }
