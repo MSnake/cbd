@@ -21,7 +21,7 @@ import java.util.UUID;
 import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
 
 @RestController
-@RequestMapping("/api/v1/cb/survey/results")
+@RequestMapping("/api/v1/cb/survey/result")
 @RequiredArgsConstructor
 public class CbSurveyResultController {
 

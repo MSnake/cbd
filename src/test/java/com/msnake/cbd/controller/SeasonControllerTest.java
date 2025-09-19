@@ -61,7 +61,7 @@ public class SeasonControllerTest {
         }
 
         public String requestUrl() {
-            return BASE_PATH + "/seasons";
+            return BASE_PATH + "/season";
         }
     }
 
@@ -94,7 +94,7 @@ public class SeasonControllerTest {
         }
 
         public String requestUrl() {
-            return BASE_PATH + "/seasons/" + id;
+            return BASE_PATH + "/season/" + id;
         }
     }
 
@@ -124,7 +124,7 @@ public class SeasonControllerTest {
         }
 
         public String requestUrl() {
-            return BASE_PATH + "/seasons/" + id;
+            return BASE_PATH + "/season/" + id;
         }
     }
 
@@ -151,7 +151,7 @@ public class SeasonControllerTest {
         }
 
         public String requestUrl() {
-            return BASE_PATH + "/seasons/active";
+            return BASE_PATH + "/season/active";
         }
     }
 

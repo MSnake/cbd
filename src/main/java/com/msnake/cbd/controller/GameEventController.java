@@ -17,7 +17,7 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/game/events")
+@RequestMapping("/api/v1/game/event")
 @RequiredArgsConstructor
 public class GameEventController {
 

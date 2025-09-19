@@ -17,7 +17,7 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/cb/meetings")
+@RequestMapping("/api/v1/cb/meeting")
 @RequiredArgsConstructor
 public class CbMeetingController {
 

@@ -21,7 +21,7 @@ import java.util.UUID;
 import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
 
 @RestController
-@RequestMapping("/api/v1/players/info")
+@RequestMapping("/api/v1/player/info")
 @RequiredArgsConstructor
 public class PlayerInfoController {
 

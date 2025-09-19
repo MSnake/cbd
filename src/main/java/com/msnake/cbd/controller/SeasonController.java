@@ -18,7 +18,7 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/seasons")
+@RequestMapping("/api/v1/season")
 @RequiredArgsConstructor
 public class SeasonController {
 
