@@ -29,9 +29,16 @@ public class GameProcessController {
     }
 
     @PostMapping("/season/{seasonId}/unit/{unitId}/state/level/up")
-    public Mono<Void> levelUpUnit(@PathVariable UUID seasonId, @PathVariable UUID unitId,
-                                  @RequestHeader MultiValueMap<String, String> httpHeaders) {
+    public Mono<Void> levelUpGameUnitState(@PathVariable UUID seasonId, @PathVariable UUID unitId,
+                                           @RequestHeader MultiValueMap<String, String> httpHeaders) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> service.levelUpGameUnitState(createPlatformHeader(httpHeaders).getPlayerId(), seasonId, unitId));
+    }
+
+    @PostMapping("/season/{seasonId}/unit/{unitId}/earning/collect")
+    public Mono<Void> collectEarning(@PathVariable UUID seasonId, @PathVariable UUID unitId,
+                                     @RequestHeader MultiValueMap<String, String> httpHeaders) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.collectEarning(createPlatformHeader(httpHeaders).getPlayerId(), seasonId, unitId));
     }
 }

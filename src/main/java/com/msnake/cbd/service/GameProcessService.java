@@ -1,5 +1,6 @@
 package com.msnake.cbd.service;
 
+import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
 import com.msnake.cbd.exception.ImpossibleOperationException;
@@ -44,6 +45,39 @@ public class GameProcessService {
                 .then();
     }
 
+    @Transactional
+    public Mono<Void> collectEarning(String playerId, UUID seasonId, UUID unitId) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> gameUnitStateService.getBySeasonAndUnitForPlayer(playerId, seasonId, unitId))
+                .filter(gameUnitState -> Instant.now().isAfter(gameUnitState.getEarningTime()))
+                .switchIfEmpty(Mono.error(new ImpossibleOperationException("Collect earning operation not available cause earning time has not been reached",
+                        "Сбор прибыли недоступен в связи с тем, что время сбора прибыли еще не наступило")))
+                .flatMap(gameUnitState -> collectEarning(playerId, seasonId, gameUnitState))
+                .doOnSuccess(it -> log.info("Successfully collect earning for unit {} in season {} for player {}", unitId, seasonId, playerId))
+                .doOnError(error -> log.error("Failed to collect earning for unit {} in season {} for player {}: {}", unitId, seasonId, playerId, error.getMessage()))
+                .then();
+    }
+
+    private Mono<Void> collectEarning(String playerId, UUID seasonId, GameUnitStateEntity gameUnitState) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> gameStateService.getGameStateBySeason(playerId, seasonId))
+                .flatMap(gameState -> {
+                    // 1. Обновляем баланс игрока
+                    long newBalanceValue = gameState.getBalance() + gameUnitState.getEarning();
+                    gameState.setBalance(newBalanceValue);
+                    Mono<GameStateEntity> gameStateUpdate = gameStateService.update(gameState);
+
+                    // 2. Обновляем время следующего сбора прибыли
+                    Instant nextEarnTime = Instant.now().plusSeconds(gameUnitState.getEarningCoolDown());
+                    gameUnitState.setEarningTime(nextEarnTime);
+                    Mono<GameUnitStateEntity> gameUnitStateUpdate = gameUnitStateService.update(gameUnitState);
+
+                    // 3. Выполняем оба обновления параллельно
+                    // Mono.when(gameStateUpdate, gameUnitStateUpdate) - можно и так
+                    return gameStateUpdate.and(gameUnitStateUpdate);
+                });
+    }
+
     private Mono<Void> levelUpGameUnitState(String playerId, UUID seasonId, GameUnitStateEntity gameUnitState) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> gameStateService.getGameStateBySeason(playerId, seasonId))
@@ -51,12 +85,17 @@ public class GameProcessService {
                 .switchIfEmpty(Mono.error(new ImpossibleOperationException("Upgrade unit state level operation not available cause is not enough balance",
                         "Повышение уровня состояния игровой единицы недоступно в связи с нехваткой средств на балансе")))
                 .flatMap(gameState -> {
+                    // 1. Обновляем баланс игрока
                     long newBalanceValue = gameState.getBalance() - gameUnitState.getLevelUpCost();
                     gameState.setBalance(newBalanceValue);
-                    return gameStateService.update(gameState);
-                })
-                .flatMap(gameState -> gameUnitStateService.levelUp(gameUnitState))
-                .then();
+                    Mono<GameStateEntity> updatedGameState = gameStateService.update(gameState);
+
+                    // 2. Обновляем показатели связанные с переходом на новый уровень
+                    Mono<GameUnitStateEntity> updatedGameUnitState = gameUnitStateService.levelUp(gameUnitState);
+
+                    // 3. Выполняем оба обновления параллельно
+                    return updatedGameState.and(updatedGameUnitState);
+                });
     }
 
     private Mono<Void> buyUnit(String playerId, UUID seasonId, GameUnitEntity gameUnit) {
@@ -66,11 +105,16 @@ public class GameProcessService {
                 .switchIfEmpty(Mono.error(new ImpossibleOperationException("Buy unit operation not available cause is not enough balance",
                         "Покупка игровой единицы недоступна в связи с нехваткой средств на балансе")))
                 .flatMap(gameState -> {
+                    // 1. Обновляем баланс игрока
                     long newBalanceValue = gameState.getBalance() - gameUnit.getBaseCost();
                     gameState.setBalance(newBalanceValue);
-                    return gameStateService.update(gameState);
-                })
-                .flatMap(gameState -> gameUnitStateService.createByGameUnit(playerId, seasonId, gameUnit))
-                .then();
+                    Mono<GameStateEntity> updatedGameState = gameStateService.update(gameState);
+
+                    // 2. Создаем запись о состоянии игровой единцы для игрока на основе данных об игровой единие
+                    Mono<GameUnitStateEntity> createdGameUnitState = gameUnitStateService.createByGameUnit(playerId, seasonId, gameUnit);
+
+                    // 3. Выполняем оба обновления параллельно
+                    return updatedGameState.and(createdGameUnitState);
+                });
     }
 }
