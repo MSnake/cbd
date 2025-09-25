@@ -20,6 +20,11 @@ public class CbdException extends RuntimeException {
         this.userMessage = userMessage;
     }
 
+    public CbdException(@NonNull String message, @NonNull String userMessage, @NonNull Throwable cause) {
+        super(message, cause);
+        this.userMessage = userMessage;
+    }
+
     public CbdException(@NonNull String message, @Nullable Throwable cause) {
         super(message, cause);
     }
