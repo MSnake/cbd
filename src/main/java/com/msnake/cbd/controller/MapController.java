@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.MapMapper;
+import com.msnake.cbd.mapper.entity.MapEntityMapper;
 import com.msnake.cbd.model.request.MapRequestDto;
 import com.msnake.cbd.model.response.MapResponseDto;
 import com.msnake.cbd.service.MapService;
@@ -22,7 +22,7 @@ import java.util.UUID;
 public class MapController {
 
     private final MapService service;
-    private final MapMapper mapper;
+    private final MapEntityMapper mapper;
 
     @PostMapping
     public Mono<MapResponseDto> create(@RequestBody MapRequestDto requestDto) {

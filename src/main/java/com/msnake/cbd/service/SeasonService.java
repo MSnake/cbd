@@ -2,6 +2,7 @@ package com.msnake.cbd.service;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.dao.repository.SeasonR2dbcRepository;
+import com.msnake.cbd.mapper.entity.SeasonEntityMapper;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -12,8 +13,8 @@ public class SeasonService extends BaseService<SeasonEntity, UUID> {
 
     private final SeasonR2dbcRepository repository;
 
-    public SeasonService(SeasonR2dbcRepository repository) {
-        super(repository);
+    public SeasonService(SeasonR2dbcRepository repository, SeasonEntityMapper entityMapper) {
+        super(repository, entityMapper);
         this.repository = repository;
     }
 

@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.GameEventMapper;
+import com.msnake.cbd.mapper.entity.GameEventEntityMapper;
 import com.msnake.cbd.model.request.GameEventRequestDto;
 import com.msnake.cbd.model.response.GameEventResponseDto;
 import com.msnake.cbd.service.GameEventService;
@@ -22,7 +22,7 @@ import java.util.UUID;
 public class GameEventController {
 
     private final GameEventService service;
-    private final GameEventMapper mapper;
+    private final GameEventEntityMapper mapper;
 
     @PostMapping
     public Mono<GameEventResponseDto> create(@RequestBody GameEventRequestDto requestDto) {

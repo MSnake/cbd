@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.GameStateMapper;
+import com.msnake.cbd.mapper.entity.GameStateEntityMapper;
 import com.msnake.cbd.model.request.GameStateRequestDto;
 import com.msnake.cbd.model.response.GameStateResponseDto;
 import com.msnake.cbd.service.GameStateService;
@@ -26,7 +26,7 @@ import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
 public class GameStateController {
 
     private final GameStateService service;
-    private final GameStateMapper mapper;
+    private final GameStateEntityMapper mapper;
 
     @PostMapping
     public Mono<GameStateResponseDto> create(@RequestBody GameStateRequestDto requestDto,

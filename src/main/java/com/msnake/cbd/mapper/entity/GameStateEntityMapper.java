@@ -1,4 +1,4 @@
-package com.msnake.cbd.mapper;
+package com.msnake.cbd.mapper.entity;
 
 import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.model.request.GameStateRequestDto;
@@ -14,7 +14,7 @@ import java.util.UUID;
 @Mapper(componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
-public interface GameStateMapper extends BaseMapper {
+public interface GameStateEntityMapper extends BaseEntityMapper<GameStateEntity> {
 
     @Mapping(target = "id", ignore = true)
     GameStateEntity requestDtoToEntity(GameStateRequestDto dto);

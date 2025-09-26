@@ -1,4 +1,4 @@
-package com.msnake.cbd.mapper;
+package com.msnake.cbd.mapper.entity;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.model.request.SeasonRequestDto;
@@ -13,7 +13,7 @@ import java.util.UUID;
 @Mapper(componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
-public interface SeasonMapper extends BaseMapper {
+public interface SeasonEntityMapper extends BaseEntityMapper<SeasonEntity> {
 
     @Mapping(target = "id", ignore = true)
     SeasonEntity requestDtoToEntity(SeasonRequestDto dto);

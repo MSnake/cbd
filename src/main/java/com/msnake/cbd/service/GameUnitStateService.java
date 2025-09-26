@@ -4,8 +4,8 @@ import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
 import com.msnake.cbd.dao.repository.GameUnitStateR2dbcRepository;
 import com.msnake.cbd.exception.NotFoundException;
-import com.msnake.cbd.mapper.GameUnitStateMapper;
-import com.msnake.cbd.mapper.function.GameUnitStateLevelUpMapper;
+import com.msnake.cbd.mapper.entity.GameUnitStateEntityMapper;
+import com.msnake.cbd.mapper.function.GameUnitStateLevelUpEntityMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
@@ -16,22 +16,22 @@ import java.util.UUID;
 @Service
 public class GameUnitStateService extends BaseService<GameUnitStateEntity, UUID> {
     private final GameUnitStateR2dbcRepository repository;
-    private final GameUnitStateMapper mapper;
-    private final GameUnitStateLevelUpMapper levelUpMapper;
+    private final GameUnitStateEntityMapper entityMapper;
+    private final GameUnitStateLevelUpEntityMapper levelUpMapper;
     private final GameUnitService gameUnitService;
 
-    public GameUnitStateService(GameUnitStateR2dbcRepository repository, GameUnitStateMapper mapper,
-                                GameUnitStateLevelUpMapper levelUpMapper, GameUnitService gameUnitService) {
-        super(repository);
+    public GameUnitStateService(GameUnitStateR2dbcRepository repository, GameUnitStateEntityMapper entityMapper,
+                                GameUnitStateLevelUpEntityMapper levelUpMapper, GameUnitService gameUnitService) {
+        super(repository, entityMapper);
         this.repository = repository;
-        this.mapper = mapper;
+        this.entityMapper = entityMapper;
         this.levelUpMapper = levelUpMapper;
         this.gameUnitService = gameUnitService;
     }
 
     public Mono<GameUnitStateEntity> createByGameUnit(String playerId, UUID seasonId, GameUnitEntity gameUnit) {
         return Mono.deferContextual(Mono::just)
-                .map(ctx -> mapper.gameUnitToNewEntity(gameUnit, playerId, seasonId))
+                .map(ctx -> entityMapper.gameUnitToNewEntity(gameUnit, playerId, seasonId))
                 .flatMap(this::create)
                 .doOnSuccess(it -> log.debug("Успешное добавление игровой единицы с идентификатором {} для игрока {} " +
                         "в сезоне с идентификатором {}", gameUnit.getId(), playerId, seasonId))

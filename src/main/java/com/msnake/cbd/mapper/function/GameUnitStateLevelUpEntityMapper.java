@@ -3,6 +3,7 @@ package com.msnake.cbd.mapper.function;
 import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
 import com.msnake.cbd.mapper.BaseMapper;
+import com.msnake.cbd.mapper.entity.BaseEntityMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
@@ -12,7 +13,7 @@ import java.time.Instant;
 @Mapper(componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
-public interface GameUnitStateLevelUpMapper extends BaseMapper {
+public interface GameUnitStateLevelUpEntityMapper extends BaseMapper {
 
     @Mapping(target = "id", source = "sourceGameUnitState.id")
     @Mapping(target = "playerId", source = "sourceGameUnitState.playerId")

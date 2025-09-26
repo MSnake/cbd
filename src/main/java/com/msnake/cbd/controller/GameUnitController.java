@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.GameUnitMapper;
+import com.msnake.cbd.mapper.entity.GameUnitEntityMapper;
 import com.msnake.cbd.model.request.GameUnitRequestDto;
 import com.msnake.cbd.model.response.GameUnitResponseDto;
 import com.msnake.cbd.service.GameUnitService;
@@ -22,7 +22,7 @@ import java.util.UUID;
 public class GameUnitController {
 
     private final GameUnitService service;
-    private final GameUnitMapper mapper;
+    private final GameUnitEntityMapper mapper;
 
     @PostMapping
     public Mono<GameUnitResponseDto> create(@RequestBody GameUnitRequestDto requestDto) {

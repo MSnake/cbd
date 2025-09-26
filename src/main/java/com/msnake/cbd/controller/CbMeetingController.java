@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.CbMeetingMapper;
+import com.msnake.cbd.mapper.entity.CbMeetingEntityMapper;
 import com.msnake.cbd.model.request.CbMeetingRequestDto;
 import com.msnake.cbd.model.response.CbMeetingResponseDto;
 import com.msnake.cbd.service.CbMeetingService;
@@ -22,7 +22,7 @@ import java.util.UUID;
 public class CbMeetingController {
 
     private final CbMeetingService service;
-    private final CbMeetingMapper mapper;
+    private final CbMeetingEntityMapper mapper;
 
     @PostMapping
     public Mono<CbMeetingResponseDto> create(@RequestBody CbMeetingRequestDto requestDto) {

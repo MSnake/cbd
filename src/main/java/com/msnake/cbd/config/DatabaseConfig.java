@@ -34,6 +34,7 @@ import reactor.core.publisher.Mono;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.UUID;
 
 @Configuration
 @EnableTransactionManagement
@@ -78,6 +79,9 @@ public class DatabaseConfig {
     @Bean
     public BeforeConvertCallback<BaseEntity> beforeConvertCallback() {
         return (entity, table) -> {
+            if (Objects.isNull(entity.getId())) {
+                entity.setId(UUID.randomUUID());
+            }
             Instant now = Instant.now();
             if (Objects.isNull(entity.getCreateTime())) {
                 entity.setCreateTime(now);

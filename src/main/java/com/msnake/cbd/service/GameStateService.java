@@ -3,6 +3,7 @@ package com.msnake.cbd.service;
 import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.dao.repository.GameStateR2dbcRepository;
 import com.msnake.cbd.exception.NotFoundException;
+import com.msnake.cbd.mapper.entity.GameStateEntityMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
@@ -15,8 +16,8 @@ public class GameStateService extends BaseService<GameStateEntity, UUID> {
 
     private final GameStateR2dbcRepository repository;
 
-    public GameStateService(GameStateR2dbcRepository repository) {
-        super(repository);
+    public GameStateService(GameStateR2dbcRepository repository, GameStateEntityMapper entityMapper) {
+        super(repository, entityMapper);
         this.repository = repository;
     }
 

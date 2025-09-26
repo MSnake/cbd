@@ -1,4 +1,4 @@
-package com.msnake.cbd.mapper;
+package com.msnake.cbd.mapper.entity;
 
 import com.msnake.cbd.dao.model.entity.CbSurveyResultEntity;
 import com.msnake.cbd.model.request.CbSurveyResultRequestDto;
@@ -14,7 +14,7 @@ import java.util.UUID;
 @Mapper(componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
-public interface CbSurveyResultMapper extends BaseMapper {
+public interface CbSurveyResultEntityMapper extends BaseEntityMapper<CbSurveyResultEntity> {
 
     @Mapping(target = "id", ignore = true)
     CbSurveyResultEntity requestDtoToEntity(CbSurveyResultRequestDto dto);

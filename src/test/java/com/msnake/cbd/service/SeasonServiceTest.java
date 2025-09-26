@@ -2,6 +2,7 @@ package com.msnake.cbd.service;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.dao.repository.SeasonR2dbcRepository;
+import com.msnake.cbd.mapper.entity.SeasonEntityMapperImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @DisplayName("Класс SeasonService")
-@SpringJUnitConfig(classes = {SeasonService.class})
+@SpringJUnitConfig(classes = {SeasonService.class, SeasonEntityMapperImpl.class})
 public class SeasonServiceTest {
 
     @Autowired

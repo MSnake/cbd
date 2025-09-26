@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.PlayerInfoMapper;
+import com.msnake.cbd.mapper.entity.PlayerInfoEntityMapper;
 import com.msnake.cbd.model.request.PlayerInfoRequestDto;
 import com.msnake.cbd.model.response.PlayerInfoResponseDto;
 import com.msnake.cbd.service.PlayerInfoService;
@@ -26,7 +26,7 @@ import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
 public class PlayerInfoController {
 
     private final PlayerInfoService service;
-    private final PlayerInfoMapper mapper;
+    private final PlayerInfoEntityMapper mapper;
 
     @PostMapping
     public Mono<PlayerInfoResponseDto> create(@RequestBody PlayerInfoRequestDto requestDto,

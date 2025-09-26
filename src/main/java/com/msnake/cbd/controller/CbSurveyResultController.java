@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.CbSurveyResultMapper;
+import com.msnake.cbd.mapper.entity.CbSurveyResultEntityMapper;
 import com.msnake.cbd.model.request.CbSurveyResultRequestDto;
 import com.msnake.cbd.model.response.CbSurveyResultResponseDto;
 import com.msnake.cbd.service.CbSurveyResultService;
@@ -26,7 +26,7 @@ import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
 public class CbSurveyResultController {
 
     private final CbSurveyResultService service;
-    private final CbSurveyResultMapper mapper;
+    private final CbSurveyResultEntityMapper mapper;
 
     @PostMapping
     public Mono<CbSurveyResultResponseDto> create(@RequestBody CbSurveyResultRequestDto requestDto,

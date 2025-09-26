@@ -1,6 +1,6 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.mapper.SeasonMapper;
+import com.msnake.cbd.mapper.entity.SeasonEntityMapper;
 import com.msnake.cbd.model.request.SeasonRequestDto;
 import com.msnake.cbd.model.response.SeasonResponseDto;
 import com.msnake.cbd.service.SeasonService;
@@ -23,7 +23,7 @@ import java.util.UUID;
 public class SeasonController {
 
     private final SeasonService service;
-    private final SeasonMapper mapper;
+    private final SeasonEntityMapper mapper;
 
     @PostMapping
     public Mono<SeasonResponseDto> create(@RequestBody SeasonRequestDto requestDto) {

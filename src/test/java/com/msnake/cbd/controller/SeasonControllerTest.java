@@ -1,7 +1,7 @@
 package com.msnake.cbd.controller;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
-import com.msnake.cbd.mapper.SeasonMapperImpl;
+import com.msnake.cbd.mapper.entity.SeasonEntityMapperImpl;
 import com.msnake.cbd.service.SeasonService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -22,7 +22,7 @@ import java.util.UUID;
 
 @DisplayName("Класс SeasonController")
 @WebFluxTest(SeasonController.class)
-@ContextConfiguration(classes = {SeasonController.class, SeasonMapperImpl.class})
+@ContextConfiguration(classes = {SeasonController.class, SeasonEntityMapperImpl.class})
 public class SeasonControllerTest {
 
     @Autowired
