@@ -1,4 +1,4 @@
-package com.msnake.cbd.service;
+package com.msnake.cbd.service.entity;
 
 import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.dao.repository.GameStateR2dbcRepository;
@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Slf4j
 @Service
-public class GameStateService extends BaseService<GameStateEntity, UUID> {
+public class GameStateService extends BaseEntityService<GameStateEntity, UUID> {
 
     private final GameStateR2dbcRepository repository;
 

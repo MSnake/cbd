@@ -3,7 +3,7 @@ package com.msnake.cbd.controller;
 import com.msnake.cbd.mapper.entity.GameUnitEntityMapper;
 import com.msnake.cbd.model.request.GameUnitRequestDto;
 import com.msnake.cbd.model.response.GameUnitResponseDto;
-import com.msnake.cbd.service.GameUnitService;
+import com.msnake.cbd.service.entity.GameUnitService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

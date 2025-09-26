@@ -3,7 +3,7 @@ package com.msnake.cbd.controller;
 import com.msnake.cbd.mapper.entity.GameUnitStateEntityMapper;
 import com.msnake.cbd.model.request.GameUnitStateRequestDto;
 import com.msnake.cbd.model.response.GameUnitStateResponseDto;
-import com.msnake.cbd.service.GameUnitStateService;
+import com.msnake.cbd.service.entity.GameUnitStateService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;

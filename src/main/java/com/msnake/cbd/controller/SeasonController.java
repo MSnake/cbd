@@ -3,7 +3,7 @@ package com.msnake.cbd.controller;
 import com.msnake.cbd.mapper.entity.SeasonEntityMapper;
 import com.msnake.cbd.model.request.SeasonRequestDto;
 import com.msnake.cbd.model.response.SeasonResponseDto;
-import com.msnake.cbd.service.SeasonService;
+import com.msnake.cbd.service.entity.SeasonService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

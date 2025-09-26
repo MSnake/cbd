@@ -3,7 +3,7 @@ package com.msnake.cbd.controller;
 import com.msnake.cbd.mapper.entity.CbSurveyResultEntityMapper;
 import com.msnake.cbd.model.request.CbSurveyResultRequestDto;
 import com.msnake.cbd.model.response.CbSurveyResultResponseDto;
-import com.msnake.cbd.service.CbSurveyResultService;
+import com.msnake.cbd.service.entity.CbSurveyResultService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;

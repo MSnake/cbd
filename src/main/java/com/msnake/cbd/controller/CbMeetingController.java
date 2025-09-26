@@ -3,7 +3,7 @@ package com.msnake.cbd.controller;
 import com.msnake.cbd.mapper.entity.CbMeetingEntityMapper;
 import com.msnake.cbd.model.request.CbMeetingRequestDto;
 import com.msnake.cbd.model.response.CbMeetingResponseDto;
-import com.msnake.cbd.service.CbMeetingService;
+import com.msnake.cbd.service.entity.CbMeetingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

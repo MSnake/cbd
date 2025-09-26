@@ -1,4 +1,4 @@
-package com.msnake.cbd.service;
+package com.msnake.cbd.service.entity;
 
 import com.msnake.cbd.dao.model.entity.BaseEntity;
 import com.msnake.cbd.exception.BadRequestException;
@@ -19,12 +19,12 @@ import java.util.Objects;
  * @param <ID> тип первичного ключа
  */
 @Slf4j
-public abstract class BaseService<T extends BaseEntity, ID> {
+public abstract class BaseEntityService<T extends BaseEntity, ID> {
 
     protected final R2dbcRepository<T, ID> repository;
     protected final BaseEntityMapper<T> mapper;
 
-    protected BaseService(R2dbcRepository<T, ID> repository, BaseEntityMapper<T> mapper) {
+    protected BaseEntityService(R2dbcRepository<T, ID> repository, BaseEntityMapper<T> mapper) {
         this.repository = repository;
         this.mapper = mapper;
     }

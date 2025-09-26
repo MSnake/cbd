@@ -1,4 +1,4 @@
-package com.msnake.cbd.service;
+package com.msnake.cbd.service.entity;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.dao.repository.SeasonR2dbcRepository;
@@ -9,7 +9,7 @@ import reactor.core.publisher.Flux;
 import java.util.UUID;
 
 @Service
-public class SeasonService extends BaseService<SeasonEntity, UUID> {
+public class SeasonService extends BaseEntityService<SeasonEntity, UUID> {
 
     private final SeasonR2dbcRepository repository;
 

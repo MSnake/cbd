@@ -2,7 +2,7 @@ package com.msnake.cbd.controller;
 
 import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.mapper.entity.SeasonEntityMapperImpl;
-import com.msnake.cbd.service.SeasonService;
+import com.msnake.cbd.service.entity.SeasonService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
