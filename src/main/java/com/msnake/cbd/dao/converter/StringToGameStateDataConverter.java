@@ -2,13 +2,13 @@ package com.msnake.cbd.dao.converter;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.msnake.cbd.dao.model.json.GameStateData;
+import com.msnake.cbd.dao.model.json.game.state.GameStateData;
 import com.msnake.cbd.exception.CbdException;
 import org.springframework.core.convert.converter.Converter;
-import org.springframework.data.convert.WritingConverter;
+import org.springframework.data.convert.ReadingConverter;
 import org.springframework.util.StringUtils;
 
-@WritingConverter
+@ReadingConverter
 public class StringToGameStateDataConverter implements Converter<String, GameStateData> {
 
     private final ObjectMapper objectMapper;

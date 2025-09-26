@@ -2,7 +2,7 @@ package com.msnake.cbd.dao.converter;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.msnake.cbd.dao.model.json.MapData;
+import com.msnake.cbd.dao.model.json.map.MapData;
 import com.msnake.cbd.exception.CbdException;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.WritingConverter;
