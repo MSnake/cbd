@@ -19,6 +19,10 @@ public class GameUnitRequestDto implements RequestEntity {
      */
     private String description;
     /**
+     * Код игровой единицы
+     */
+    private String code;
+    /**
      * Идентификатор записи сезона
      */
     private UUID seasonId;

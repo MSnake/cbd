@@ -29,6 +29,11 @@ public class GameUnitEntity extends BaseEntity {
     @Column("description")
     private String description;
     /**
+     * Поле БД - code
+     */
+    @Column("code")
+    private String code;
+    /**
      * Поле БД - season_id
      */
     @Column("season_id")
