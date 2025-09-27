@@ -13,5 +13,6 @@ public class MapFloorInfo {
     private Integer rank;
     private Integer stage;
     private Integer areaIndex;
+    private Integer unitsCount;
     private Boolean ordering;
 }

@@ -1,5 +1,6 @@
 package com.msnake.cbd.model.request;
 
+import com.msnake.cbd.model.request.json.MapDataRequestDto;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -29,5 +30,5 @@ public class MapRequestDto implements RequestEntity {
     /**
      * Данные карты в json формате
      */
-    private String jsonData;
+    private MapDataRequestDto jsonData;
 }

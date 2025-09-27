@@ -1,5 +1,6 @@
 package com.msnake.cbd.dao.model.entity;
 
+import com.msnake.cbd.dao.model.json.map.MapData;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -42,5 +43,5 @@ public class MapEntity extends BaseEntity {
      * Поле БД - json_data
      */
     @Column("json_data")
-    private String jsonData;
+    private MapData jsonData;
 }

@@ -1,11 +1,11 @@
 package com.msnake.cbd.model.response;
 
+import com.msnake.cbd.model.response.json.MapDataResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
-import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
@@ -42,7 +42,7 @@ public class MapResponseDto implements ResponseEntity {
     /**
      * Данные карты в json формате
      */
-    private String jsonData;
+    private MapDataResponseDto jsonData;
     /**
      * Дата/Время создания записи в UTC
      */
