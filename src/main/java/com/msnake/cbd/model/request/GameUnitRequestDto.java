@@ -11,6 +11,10 @@ import java.util.UUID;
 @NoArgsConstructor
 public class GameUnitRequestDto implements RequestEntity {
     /**
+     * Код игровой единицы
+     */
+    private String code;
+    /**
      * Название игровой единицы
      */
     private String name;
@@ -19,9 +23,9 @@ public class GameUnitRequestDto implements RequestEntity {
      */
     private String description;
     /**
-     * Код игровой единицы
+     * Информация об игровой единице/обучающая информация
      */
-    private String code;
+    private String infoText;
     /**
      * Идентификатор записи сезона
      */

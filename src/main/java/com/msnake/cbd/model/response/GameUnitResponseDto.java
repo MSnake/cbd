@@ -16,6 +16,10 @@ public class GameUnitResponseDto implements ResponseEntity {
      */
     private UUID id;
     /**
+     * Код игровой единицы
+     */
+    private String code;
+    /**
      * Название игровой единицы
      */
     private String name;
@@ -24,9 +28,9 @@ public class GameUnitResponseDto implements ResponseEntity {
      */
     private String description;
     /**
-     * Код игровой единицы
+     * Информация об игровой единице/обучающая информация
      */
-    private String code;
+    private String infoText;
     /**
      * Идентификатор записи сезона
      */

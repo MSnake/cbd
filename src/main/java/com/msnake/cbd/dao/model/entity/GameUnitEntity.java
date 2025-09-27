@@ -19,6 +19,11 @@ import java.util.UUID;
 public class GameUnitEntity extends BaseEntity {
 
     /**
+     * Поле БД - code
+     */
+    @Column("code")
+    private String code;
+    /**
      * Поле БД - name
      */
     @Column("name")
@@ -29,10 +34,10 @@ public class GameUnitEntity extends BaseEntity {
     @Column("description")
     private String description;
     /**
-     * Поле БД - code
+     * Поле БД - info_text
      */
-    @Column("code")
-    private String code;
+    @Column("info_text")
+    private String infoText;
     /**
      * Поле БД - season_id
      */
