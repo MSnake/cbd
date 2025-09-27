@@ -1,0 +1,2 @@
+id;player_id;season_id;cb_meeting_id;change_direction;change_rate;prediction_result_status;notification_result_status;create_time;create_user;last_modify_time;last_modify_user
+20a0f044-52b1-43ee-a37c-e542d0bc006a;TSTPLID;04c4f7b5-b3bc-493c-9413-a55ae90469d1;546022f2-377d-492b-8299-7acd26baf29e;UNCHANGED;0;FAILED;NOTIFIED;1758996825872;CBD;1758996877640;CBD
