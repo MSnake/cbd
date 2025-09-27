@@ -16,7 +16,7 @@ import java.util.UUID;
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("player_info")
+@Table("maps")
 public class MapEntity extends BaseEntity {
 
     /**
