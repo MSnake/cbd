@@ -4,17 +4,17 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.msnake.cbd.dao.converter.ActivationStatusTypeToStringConverter;
 import com.msnake.cbd.dao.converter.ChangeDirectionTypeToStringConverter;
 import com.msnake.cbd.dao.converter.GameEventTypeToStringConverter;
-import com.msnake.cbd.dao.converter.GameStateDataToStringConverter;
+import com.msnake.cbd.dao.converter.GameStateDataToJsonConverter;
 import com.msnake.cbd.dao.converter.InstantToLongConverter;
+import com.msnake.cbd.dao.converter.JsonToMapDataConverter;
 import com.msnake.cbd.dao.converter.LongToInstantConverter;
-import com.msnake.cbd.dao.converter.MapDataToStringConverter;
+import com.msnake.cbd.dao.converter.MapDataToJsonConverter;
 import com.msnake.cbd.dao.converter.NotificationResultStatusTypeToStringConverter;
 import com.msnake.cbd.dao.converter.PredictionResultStatusTypeToStringConverter;
 import com.msnake.cbd.dao.converter.StringToActivationStatusTypeConverter;
 import com.msnake.cbd.dao.converter.StringToChangeDirectionTypeConverter;
 import com.msnake.cbd.dao.converter.StringToGameEventTypeConverter;
-import com.msnake.cbd.dao.converter.StringToGameStateDataConverter;
-import com.msnake.cbd.dao.converter.StringToMapDataConverter;
+import com.msnake.cbd.dao.converter.JsonToGameStateDataConverter;
 import com.msnake.cbd.dao.converter.StringToNotificationResultStatusTypeConverter;
 import com.msnake.cbd.dao.converter.StringToPredictionResultStatusTypeConverter;
 import com.msnake.cbd.dao.model.entity.BaseEntity;
@@ -68,10 +68,10 @@ public class DatabaseConfig {
                         new StringToNotificationResultStatusTypeConverter(),
                         new PredictionResultStatusTypeToStringConverter(),
                         new StringToPredictionResultStatusTypeConverter(),
-                        new MapDataToStringConverter(objectMapper),
-                        new StringToMapDataConverter(objectMapper),
-                        new GameStateDataToStringConverter(objectMapper),
-                        new StringToGameStateDataConverter(objectMapper)
+                        new MapDataToJsonConverter(objectMapper),
+                        new JsonToMapDataConverter(objectMapper),
+                        new GameStateDataToJsonConverter(objectMapper),
+                        new JsonToGameStateDataConverter(objectMapper)
                 )
         );
     }

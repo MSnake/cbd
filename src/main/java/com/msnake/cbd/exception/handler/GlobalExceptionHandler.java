@@ -5,11 +5,13 @@ import com.msnake.cbd.exception.CbdException;
 import com.msnake.cbd.exception.ImpossibleOperationException;
 import com.msnake.cbd.exception.NotFoundException;
 import com.msnake.cbd.model.exception.ExceptionJSONInfo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -35,12 +37,14 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(CbdException.class)
     public ResponseEntity<ExceptionJSONInfo> handleCbd(CbdException ex) {
+        log.error("Unexpected exception. Message: " + ex.getMessage(), ex);
         ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ExceptionJSONInfo> handleGeneral(Exception ex) {
+        log.error("Unexpected exception. Message: " + ex.getMessage(), ex);
         ExceptionJSONInfo error = new ExceptionJSONInfo(ex, DEFAULT_USER_MESSAGE);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
