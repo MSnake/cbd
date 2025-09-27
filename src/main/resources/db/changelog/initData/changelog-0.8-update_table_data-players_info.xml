@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="changelog-0.8-update_table_data-players_info" author="ashigaev" dbms="postgresql" runOnChange="true">
+        <comment>Загрузка данных таблицы players_info</comment>
+        <loadUpdateData
+                encoding="UTF-8"
+                file="csv/players_info.csv"
+                relativeToChangelogFile="true"
+                separator=";"
+                primaryKey="id"
+                tableName="players_info">
+        </loadUpdateData>
+    </changeSet>
+</databaseChangeLog>
