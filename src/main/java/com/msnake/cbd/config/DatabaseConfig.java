@@ -43,7 +43,6 @@ public class DatabaseConfig {
 
     @Bean
     public ReactiveTransactionManager transactionManager(ConnectionFactory connectionFactory) {
-        System.out.println("TransactionManager - ConnectionFactory hash: " + connectionFactory.hashCode());
         return new R2dbcTransactionManager(connectionFactory);
     }
 

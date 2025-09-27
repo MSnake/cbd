@@ -17,17 +17,15 @@ public class JacksonConfig {
         Jackson2ObjectMapperBuilder builder = Jackson2ObjectMapperBuilder.json();
         builder.serializationInclusion(JsonInclude.Include.NON_EMPTY);
         builder.featuresToDisable(
-                SerializationFeature.WRITE_DATES_AS_TIMESTAMPS,
+                //SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, // выключен, чтобы instant в запросах воспринимался как строка вида "2025-09-15T12:30:13.264Z"
                 SerializationFeature.FAIL_ON_EMPTY_BEANS,
                 DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES,
                 DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-        builder.featuresToEnable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
+        builder.featuresToEnable(
+                DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY
+                //SerializationFeature.WRITE_DATES_AS_TIMESTAMPS // если включить, то instant в ответах будет числом миллисекунд
+        );
         builder.modulesToInstall(JavaTimeModule.class);
-
-        // register globally or on class fields
-//        builder.serializers(new PgJsonObjectSerializer())
-//                .deserializers(new PgJsonObjectDeserializer())
-
         return builder.build();
     }
 }
