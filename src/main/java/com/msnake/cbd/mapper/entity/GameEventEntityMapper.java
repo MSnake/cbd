@@ -1,8 +1,10 @@
 package com.msnake.cbd.mapper.entity;
 
 import com.msnake.cbd.dao.model.entity.GameEventEntity;
+import com.msnake.cbd.dao.model.json.game.event.DefaultEventData;
 import com.msnake.cbd.model.request.GameEventRequestDto;
 import com.msnake.cbd.model.response.GameEventResponseDto;
+import com.msnake.cbd.model.response.json.game.event.DefaultEventDataResponseDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -19,6 +21,8 @@ public interface GameEventEntityMapper extends BaseEntityMapper<GameEventEntity>
     GameEventEntity requestDtoToEntity(GameEventRequestDto dto);
 
     GameEventResponseDto entityToResponseDto(GameEventEntity entity);
+
+    DefaultEventDataResponseDto defaultEventDataToDefaultEventDataResponseDto(DefaultEventData defaultEventData);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createTime", ignore = true)
