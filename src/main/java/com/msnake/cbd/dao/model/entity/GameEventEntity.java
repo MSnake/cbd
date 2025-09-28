@@ -1,5 +1,6 @@
 package com.msnake.cbd.dao.model.entity;
 
+import com.msnake.cbd.dao.model.json.JsonObjectData;
 import com.msnake.cbd.dao.model.type.ActivationStatusType;
 import com.msnake.cbd.dao.model.type.GameEventType;
 import lombok.AllArgsConstructor;
@@ -60,5 +61,5 @@ public class GameEventEntity extends BaseEntity {
      * Поле БД - json_data
      */
     @Column("json_data")
-    private String jsonData;
+    private JsonObjectData jsonData;
 }

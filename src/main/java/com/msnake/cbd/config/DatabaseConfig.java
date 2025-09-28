@@ -6,6 +6,8 @@ import com.msnake.cbd.dao.converter.ChangeDirectionTypeToStringConverter;
 import com.msnake.cbd.dao.converter.GameEventTypeToStringConverter;
 import com.msnake.cbd.dao.converter.GameStateDataToJsonConverter;
 import com.msnake.cbd.dao.converter.InstantToLongConverter;
+import com.msnake.cbd.dao.converter.JsonObjectDataToJsonConverter;
+import com.msnake.cbd.dao.converter.JsonToJsonObjectDataConverter;
 import com.msnake.cbd.dao.converter.JsonToMapDataConverter;
 import com.msnake.cbd.dao.converter.LongToInstantConverter;
 import com.msnake.cbd.dao.converter.MapDataToJsonConverter;
@@ -70,7 +72,9 @@ public class DatabaseConfig {
                         new MapDataToJsonConverter(objectMapper),
                         new JsonToMapDataConverter(objectMapper),
                         new GameStateDataToJsonConverter(objectMapper),
-                        new JsonToGameStateDataConverter(objectMapper)
+                        new JsonToGameStateDataConverter(objectMapper),
+                        new JsonObjectDataToJsonConverter(objectMapper),
+                        new JsonToJsonObjectDataConverter(objectMapper)
                 )
         );
     }
