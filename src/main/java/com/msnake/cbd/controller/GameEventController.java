@@ -1,5 +1,6 @@
 package com.msnake.cbd.controller;
 
+import com.msnake.cbd.dao.model.type.GameEventType;
 import com.msnake.cbd.mapper.entity.GameEventEntityMapper;
 import com.msnake.cbd.model.request.GameEventRequestDto;
 import com.msnake.cbd.model.response.GameEventResponseDto;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -45,5 +47,11 @@ public class GameEventController {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> service.findById(id))
                 .map(mapper::entityToResponseDto);
+    }
+
+    @GetMapping("/event/type/list")
+    public Flux<GameEventType> getEventTypes() {
+        return Mono.deferContextual(ctx -> Mono.just(GameEventType.values()))
+                .flatMapMany(Flux::fromArray);
     }
 }
