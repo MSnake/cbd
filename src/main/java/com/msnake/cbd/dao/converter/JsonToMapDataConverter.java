@@ -28,7 +28,7 @@ public class JsonToMapDataConverter implements Converter<Json, MapData> {
             }
             return StringUtils.hasText(source.asString()) ? objectMapper.readValue(source.asString(), MapData.class) : null;
         } catch (JsonProcessingException e) {
-            throw new CbdException("Failed convert json string to data object", "Ошибка преобразование json строки в объект", e);
+            throw new CbdException("Failed convert jsonb string to MapData object", "Ошибка преобразование jsonb строки в объект MapData", e);
         }
     }
 }

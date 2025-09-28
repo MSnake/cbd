@@ -29,7 +29,7 @@ public class GameStateDataToJsonConverter implements Converter<GameStateData, Js
             // используем R2DBC Json
             return Json.of(jsonString);
         } catch (JsonProcessingException e) {
-            throw new CbdException("Failed convert data object to json string", "Ошибка преобразование объекта в json строку", e);
+            throw new CbdException("Failed convert GameStateData object to jsonb string", "Ошибка преобразование объекта GameStateData в jsonb строку", e);
         }
     }
 }

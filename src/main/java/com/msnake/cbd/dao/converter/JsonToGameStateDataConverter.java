@@ -28,7 +28,7 @@ public class JsonToGameStateDataConverter implements Converter<Json, GameStateDa
             }
             return StringUtils.hasText(source.asString()) ? objectMapper.readValue(source.asString(), GameStateData.class) : null;
         } catch (JsonProcessingException e) {
-            throw new CbdException("Failed convert json string to data object", "Ошибка преобразование json строки в объект", e);
+            throw new CbdException("Failed convert jsonb string to GameStateData object", "Ошибка преобразование jsonb строки в объект GameStateData", e);
         }
     }
 }

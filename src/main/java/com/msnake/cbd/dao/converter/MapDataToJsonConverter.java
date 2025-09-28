@@ -29,7 +29,7 @@ public class MapDataToJsonConverter implements Converter<MapData, Json> {
             // используем R2DBC Json
             return Json.of(jsonString);
         } catch (JsonProcessingException e) {
-            throw new CbdException("Failed convert data object to json string", "Ошибка преобразование объекта в json строку", e);
+            throw new CbdException("Failed convert MapData object to jsonb string", "Ошибка преобразование объекта MapData в jsonb строку", e);
         }
     }
 }
