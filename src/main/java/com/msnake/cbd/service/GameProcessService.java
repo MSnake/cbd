@@ -4,9 +4,12 @@ import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
 import com.msnake.cbd.exception.ImpossibleOperationException;
+import com.msnake.cbd.exception.NotFoundException;
 import com.msnake.cbd.service.entity.GameStateService;
 import com.msnake.cbd.service.entity.GameUnitService;
 import com.msnake.cbd.service.entity.GameUnitStateService;
+import com.msnake.cbd.service.entity.MapService;
+import com.msnake.cbd.service.generator.GameStateGenerator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -21,9 +24,23 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class GameProcessService {
 
+    private final MapService mapService;
     private final GameUnitService gameUnitService;
     private final GameUnitStateService gameUnitStateService;
     private final GameStateService gameStateService;
+    private final GameStateGenerator gameStateGenerator;
+
+    @Transactional
+    public Mono<GameStateEntity> initGame(String playerId, UUID seasonId) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> gameStateService.getGameStateBySeason(playerId, seasonId)
+                        .onErrorResume(NotFoundException.class, e -> {
+                            // Если не найдено - создаем новый GameState
+                            log.debug("GameState not found for player {} and season {}, creating new one", playerId, seasonId);
+                            return createNewGameState(playerId, seasonId);
+                        })
+                );
+    }
 
     @Transactional
     public Mono<Void> buyUnit(String playerId, UUID seasonId, UUID unitId) {
@@ -61,23 +78,30 @@ public class GameProcessService {
                 .then();
     }
 
-    private Mono<Void> collectEarning(String playerId, UUID seasonId, GameUnitStateEntity gameUnitState) {
+    private Mono<GameStateEntity> createNewGameState(String playerId, UUID seasonId) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> mapService.getMapBySeason(seasonId))
+                .map(mapEntity -> gameStateGenerator.generate(playerId, seasonId, mapEntity))
+                .flatMap(gameStateService::create);
+    }
+
+    private Mono<Void> buyUnit(String playerId, UUID seasonId, GameUnitEntity gameUnit) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> gameStateService.getGameStateBySeason(playerId, seasonId))
+                .filter(gameState -> gameState.getBalance() > gameUnit.getBaseCost())
+                .switchIfEmpty(Mono.error(new ImpossibleOperationException("Buy unit operation not available cause is not enough balance",
+                        "Покупка игровой единицы недоступна в связи с нехваткой средств на балансе")))
                 .flatMap(gameState -> {
                     // 1. Обновляем баланс игрока
-                    long newBalanceValue = gameState.getBalance() + gameUnitState.getEarning();
+                    long newBalanceValue = gameState.getBalance() - gameUnit.getBaseCost();
                     gameState.setBalance(newBalanceValue);
-                    Mono<GameStateEntity> gameStateUpdate = gameStateService.update(gameState);
+                    Mono<GameStateEntity> updatedGameState = gameStateService.update(gameState);
 
-                    // 2. Обновляем время следующего сбора прибыли
-                    Instant nextEarnTime = Instant.now().plusSeconds(gameUnitState.getEarningCoolDown());
-                    gameUnitState.setEarningTime(nextEarnTime);
-                    Mono<GameUnitStateEntity> gameUnitStateUpdate = gameUnitStateService.update(gameUnitState);
+                    // 2. Создаем запись о состоянии игровой единцы для игрока на основе данных об игровой единие
+                    Mono<GameUnitStateEntity> createdGameUnitState = gameUnitStateService.createByGameUnit(playerId, seasonId, gameUnit);
 
                     // 3. Выполняем оба обновления параллельно
-                    // Mono.when(gameStateUpdate, gameUnitStateUpdate) - можно и так
-                    return gameStateUpdate.and(gameUnitStateUpdate);
+                    return updatedGameState.and(createdGameUnitState);
                 });
     }
 
@@ -101,23 +125,23 @@ public class GameProcessService {
                 });
     }
 
-    private Mono<Void> buyUnit(String playerId, UUID seasonId, GameUnitEntity gameUnit) {
+    private Mono<Void> collectEarning(String playerId, UUID seasonId, GameUnitStateEntity gameUnitState) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> gameStateService.getGameStateBySeason(playerId, seasonId))
-                .filter(gameState -> gameState.getBalance() > gameUnit.getBaseCost())
-                .switchIfEmpty(Mono.error(new ImpossibleOperationException("Buy unit operation not available cause is not enough balance",
-                        "Покупка игровой единицы недоступна в связи с нехваткой средств на балансе")))
                 .flatMap(gameState -> {
                     // 1. Обновляем баланс игрока
-                    long newBalanceValue = gameState.getBalance() - gameUnit.getBaseCost();
+                    long newBalanceValue = gameState.getBalance() + gameUnitState.getEarning();
                     gameState.setBalance(newBalanceValue);
-                    Mono<GameStateEntity> updatedGameState = gameStateService.update(gameState);
+                    Mono<GameStateEntity> gameStateUpdate = gameStateService.update(gameState);
 
-                    // 2. Создаем запись о состоянии игровой единцы для игрока на основе данных об игровой единие
-                    Mono<GameUnitStateEntity> createdGameUnitState = gameUnitStateService.createByGameUnit(playerId, seasonId, gameUnit);
+                    // 2. Обновляем время следующего сбора прибыли
+                    Instant nextEarnTime = Instant.now().plusSeconds(gameUnitState.getEarningCoolDown());
+                    gameUnitState.setEarningTime(nextEarnTime);
+                    Mono<GameUnitStateEntity> gameUnitStateUpdate = gameUnitStateService.update(gameUnitState);
 
                     // 3. Выполняем оба обновления параллельно
-                    return updatedGameState.and(createdGameUnitState);
+                    // Mono.when(gameStateUpdate, gameUnitStateUpdate) - можно и так
+                    return gameStateUpdate.and(gameUnitStateUpdate);
                 });
     }
 }
