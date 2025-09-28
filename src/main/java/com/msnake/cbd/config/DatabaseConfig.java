@@ -7,6 +7,7 @@ import com.msnake.cbd.dao.converter.GameEventTypeToStringConverter;
 import com.msnake.cbd.dao.converter.GameStateDataToJsonConverter;
 import com.msnake.cbd.dao.converter.InstantToLongConverter;
 import com.msnake.cbd.dao.converter.JsonObjectDataToJsonConverter;
+import com.msnake.cbd.dao.converter.JsonToGameStateDataConverter;
 import com.msnake.cbd.dao.converter.JsonToJsonObjectDataConverter;
 import com.msnake.cbd.dao.converter.JsonToMapDataConverter;
 import com.msnake.cbd.dao.converter.LongToInstantConverter;
@@ -16,7 +17,6 @@ import com.msnake.cbd.dao.converter.PredictionResultStatusTypeToStringConverter;
 import com.msnake.cbd.dao.converter.StringToActivationStatusTypeConverter;
 import com.msnake.cbd.dao.converter.StringToChangeDirectionTypeConverter;
 import com.msnake.cbd.dao.converter.StringToGameEventTypeConverter;
-import com.msnake.cbd.dao.converter.JsonToGameStateDataConverter;
 import com.msnake.cbd.dao.converter.StringToNotificationResultStatusTypeConverter;
 import com.msnake.cbd.dao.converter.StringToPredictionResultStatusTypeConverter;
 import com.msnake.cbd.dao.model.entity.BaseEntity;
@@ -31,6 +31,7 @@ import org.springframework.r2dbc.connection.R2dbcTransactionManager;
 import org.springframework.transaction.ReactiveTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.transaction.reactive.TransactionalOperator;
+import org.springframework.util.StringUtils;
 import reactor.core.publisher.Mono;
 
 import java.time.Instant;
@@ -42,6 +43,8 @@ import java.util.UUID;
 @EnableTransactionManagement
 @RequiredArgsConstructor
 public class DatabaseConfig {
+
+    private static final String DEFAULT_USER = "CBD";
 
     @Bean
     public ReactiveTransactionManager transactionManager(ConnectionFactory connectionFactory) {
@@ -89,6 +92,13 @@ public class DatabaseConfig {
             if (Objects.isNull(entity.getCreateTime())) {
                 entity.setCreateTime(now);
             }
+            if (StringUtils.hasText(entity.getCreateUser())) {
+                entity.setCreateUser(DEFAULT_USER);
+            }
+            if (StringUtils.hasText(entity.getLastModifyUser())) {
+                entity.setLastModifyUser(DEFAULT_USER);
+            }
+
             entity.setLastModifyTime(now);
             return Mono.just(entity);
         };
