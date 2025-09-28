@@ -4,6 +4,7 @@ import com.msnake.cbd.dao.model.type.GameEventType;
 import com.msnake.cbd.mapper.entity.GameEventEntityMapper;
 import com.msnake.cbd.model.request.GameEventRequestDto;
 import com.msnake.cbd.model.response.GameEventResponseDto;
+import com.msnake.cbd.model.response.json.game.event.DefaultEventDataResponseDto;
 import com.msnake.cbd.service.entity.GameEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,9 +50,16 @@ public class GameEventController {
                 .map(mapper::entityToResponseDto);
     }
 
-    @GetMapping("/event/type/list")
+    @GetMapping("/type/list")
     public Flux<GameEventType> getEventTypes() {
         return Mono.deferContextual(ctx -> Mono.just(GameEventType.values()))
                 .flatMapMany(Flux::fromArray);
+    }
+
+    @GetMapping("/type/default/{id}")
+    public Mono<DefaultEventDataResponseDto> getDefaultEvent(@PathVariable UUID id) {
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> service.getDefaultEventById(id))
+                .map(mapper::defaultEventDataToDefaultEventDataResponseDto);
     }
 }
