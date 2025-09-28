@@ -1,15 +1,11 @@
 package com.msnake.cbd.model.request;
 
-import com.msnake.cbd.dao.model.entity.BaseEntity;
 import com.msnake.cbd.dao.model.type.ActivationStatusType;
 import com.msnake.cbd.dao.model.type.GameEventType;
-import lombok.AllArgsConstructor;
+import com.msnake.cbd.model.request.json.JsonObjectDataRequestDto;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-import org.springframework.data.relational.core.mapping.Column;
-import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -49,5 +45,5 @@ public class GameEventRequestDto implements RequestEntity {
     /**
      * Данные о событии
      */
-    private String jsonData;
+    private JsonObjectDataRequestDto jsonData;
 }

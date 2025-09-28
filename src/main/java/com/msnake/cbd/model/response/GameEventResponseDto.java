@@ -2,6 +2,7 @@ package com.msnake.cbd.model.response;
 
 import com.msnake.cbd.dao.model.type.ActivationStatusType;
 import com.msnake.cbd.dao.model.type.GameEventType;
+import com.msnake.cbd.model.response.json.JsonObjectDataResponseDto;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -48,7 +49,7 @@ public class GameEventResponseDto implements ResponseEntity {
     /**
      * Данные о событии
      */
-    private String jsonData;
+    private JsonObjectDataResponseDto jsonData;
     /**
      * Дата/Время создания записи в UTC
      */
