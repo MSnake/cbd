@@ -1,5 +1,6 @@
 package com.msnake.cbd.model.request;
 
+import com.msnake.cbd.model.request.json.game.state.GameStateDataRequestDto;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,5 +26,5 @@ public class GameStateRequestDto implements RequestEntity {
     /**
      * Данные прогресса игры в json формате
      */
-    private String jsonData;
+    private GameStateDataRequestDto jsonData;
 }

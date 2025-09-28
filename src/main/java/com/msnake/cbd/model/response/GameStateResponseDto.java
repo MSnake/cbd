@@ -1,5 +1,6 @@
 package com.msnake.cbd.model.response;
 
+import com.msnake.cbd.model.response.json.game.state.GameStateDataResponseDto;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -31,7 +32,7 @@ public class GameStateResponseDto implements ResponseEntity {
     /**
      * Данные прогресса игры в json формате
      */
-    private String jsonData;
+    private GameStateDataResponseDto jsonData;
     /**
      * Дата/Время создания записи в UTC
      */
