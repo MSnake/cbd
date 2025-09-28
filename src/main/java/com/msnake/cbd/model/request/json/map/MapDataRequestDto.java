@@ -1,4 +1,4 @@
-package com.msnake.cbd.model.request.json;
+package com.msnake.cbd.model.request.json.map;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
