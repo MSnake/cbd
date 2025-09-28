@@ -4,11 +4,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.msnake.cbd.dao.model.json.JsonObjectData;
 import com.msnake.cbd.exception.CbdException;
+import com.msnake.cbd.utils.JsonObjectDataUtils;
 import io.r2dbc.postgresql.codec.Json;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.WritingConverter;
-
-import java.util.Objects;
 
 @WritingConverter
 public class JsonObjectDataToJsonConverter implements Converter<JsonObjectData, Json> {
@@ -22,7 +21,7 @@ public class JsonObjectDataToJsonConverter implements Converter<JsonObjectData, 
     @Override
     public Json convert(JsonObjectData source) {
         try {
-            if (Objects.isNull(source) || source.isEmpty()) {
+            if (JsonObjectDataUtils.isEmpty(source)) {
                 return null;
             }
             String jsonString = objectMapper.writeValueAsString(source.getData());

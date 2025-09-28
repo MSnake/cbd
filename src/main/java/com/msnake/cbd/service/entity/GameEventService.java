@@ -27,6 +27,7 @@ public class GameEventService extends BaseEntityService<GameEventEntity, UUID> {
         return getTypedEventData(id, GameEventType.DEFAULT);
     }
 
+    @SuppressWarnings(value = "unchecked")
     public <T> Mono<T> getTypedEventData(UUID id, GameEventType expectedType) {
         Class<T> targetType = (Class<T>) expectedType.getJsonDataObjectClass();
         return Mono.deferContextual(Mono::just)
@@ -35,6 +36,6 @@ public class GameEventService extends BaseEntityService<GameEventEntity, UUID> {
                 .switchIfEmpty(Mono.error(new BadRequestException(
                         "Game event with id = " + id + " have event type different from " + expectedType,
                         "Игровое событие с заданными идентификатором не соответствует выбранному типу поиска")))
-                .mapNotNull(entity -> JsonObjectDataUtils.convertJsonData(entity.getJsonData(), targetType, objectMapper));
+                .mapNotNull(entity -> JsonObjectDataUtils.jsonNodeAsTargetObject(entity.getJsonData().getData(), targetType, objectMapper));
     }
 }

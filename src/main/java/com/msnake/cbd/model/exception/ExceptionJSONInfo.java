@@ -25,7 +25,6 @@ public class ExceptionJSONInfo {
     private String userMessage;
     /**
      * Сокращенный стек исключения
-     *
      */
     private StackTraceElement[] stackTrace;
 
@@ -43,12 +42,29 @@ public class ExceptionJSONInfo {
     /**
      * Представление исключения для передачи в UI.
      *
-     * @param throwable исключение
+     * @param throwable   исключение
+     * @param userMessage сообщение для пользователя
      */
     public ExceptionJSONInfo(Throwable throwable, String userMessage) {
         this.message = throwable.getMessage();
         this.exception = throwable.getClass().getName();
         this.stackTrace = throwable.getStackTrace();
+        this.userMessage = userMessage;
+    }
+
+    /**
+     * Представление исключения для передачи в UI.
+     *
+     * @param throwable      исключение
+     * @param userMessage    сообщение для пользователя
+     * @param showStackTrace флаг для включения/отключения поля stackTrace
+     */
+    public ExceptionJSONInfo(Throwable throwable, String userMessage, boolean showStackTrace) {
+        this.message = throwable.getMessage();
+        this.exception = throwable.getClass().getName();
+        if (showStackTrace) {
+            this.stackTrace = throwable.getStackTrace();
+        }
         this.userMessage = userMessage;
     }
 }

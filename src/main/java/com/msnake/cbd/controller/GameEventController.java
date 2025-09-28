@@ -6,6 +6,7 @@ import com.msnake.cbd.model.request.GameEventRequestDto;
 import com.msnake.cbd.model.response.GameEventResponseDto;
 import com.msnake.cbd.model.response.json.game.event.DefaultEventDataResponseDto;
 import com.msnake.cbd.service.entity.GameEventService;
+import com.msnake.cbd.utils.validator.GameEventRequestDtoValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,11 +26,13 @@ import java.util.UUID;
 public class GameEventController {
 
     private final GameEventService service;
+    private final GameEventRequestDtoValidator gameEventRequestDtoValidator;
     private final GameEventEntityMapper mapper;
 
     @PostMapping
     public Mono<GameEventResponseDto> create(@RequestBody GameEventRequestDto requestDto) {
         return Mono.deferContextual(Mono::just)
+                .doOnNext(ctx -> gameEventRequestDtoValidator.validate(requestDto))
                 .map(ctx -> mapper.requestDtoToEntity(requestDto))
                 .flatMap(service::create)
                 .map(mapper::entityToResponseDto);
@@ -38,6 +41,7 @@ public class GameEventController {
     @PutMapping("/{id}")
     public Mono<GameEventResponseDto> update(@PathVariable UUID id, @RequestBody GameEventRequestDto requestDto) {
         return Mono.deferContextual(Mono::just)
+                .doOnNext(ctx -> gameEventRequestDtoValidator.validate(requestDto))
                 .map(ctx -> mapper.requestDtoToEntity(requestDto, id))
                 .flatMap(service::update)
                 .map(mapper::entityToResponseDto);

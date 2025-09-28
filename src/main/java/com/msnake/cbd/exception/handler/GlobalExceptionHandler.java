@@ -4,6 +4,7 @@ import com.msnake.cbd.exception.BadRequestException;
 import com.msnake.cbd.exception.CbdException;
 import com.msnake.cbd.exception.ImpossibleOperationException;
 import com.msnake.cbd.exception.NotFoundException;
+import com.msnake.cbd.exception.ValidationException;
 import com.msnake.cbd.model.exception.ExceptionJSONInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -19,19 +20,27 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ExceptionJSONInfo> handleNotFound(NotFoundException ex) {
-        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage());
+        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage(), false);
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ExceptionJSONInfo> handleBadRequest(BadRequestException ex) {
-        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage());
+        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage(), false);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(ImpossibleOperationException.class)
     public ResponseEntity<ExceptionJSONInfo> handleImpossibleOperation(ImpossibleOperationException ex) {
-        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage());
+        log.warn("Operation failed: {}", ex.getMessage());
+        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage(), false);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<ExceptionJSONInfo> handleValidationException(ValidationException ex) {
+        log.warn("Validation failed: {}", ex.getMessage());
+        ExceptionJSONInfo error = new ExceptionJSONInfo(ex, ex.getUserMessage(), false);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
