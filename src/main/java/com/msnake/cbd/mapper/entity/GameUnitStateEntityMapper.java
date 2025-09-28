@@ -55,8 +55,8 @@ public interface GameUnitStateEntityMapper extends BaseEntityMapper<GameUnitStat
     @Mapping(target = "levelUpCost", expression = "java(calculateLevelUpCost(unitEntity.getBaseCost(), unitEntity.getUpgradeCostRate()))")
     @Mapping(target = "levelUpCoolDown", source = "unitEntity.baseUpgradeCoolDown")
     @Mapping(target = "levelUpTime", expression = "java(calculateLevelUpTime(unitEntity.getBaseUpgradeCoolDown()))")
-    @Mapping(target = "createTime", expression = "java(java.time.Instant.now())")
-    @Mapping(target = "lastModifyTime", expression = "java(java.time.Instant.now())")
+    @Mapping(target = "createTime", ignore = true)
+    @Mapping(target = "lastModifyTime", ignore = true)
     @Mapping(target = "createUser", ignore = true)
     @Mapping(target = "lastModifyUser", ignore = true)
     GameUnitStateEntity gameUnitToNewEntity(GameUnitEntity unitEntity, String playerId, UUID seasonId);
