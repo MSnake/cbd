@@ -23,7 +23,7 @@ public class GameStateGenerator {
         result.setSeasonId(seasonId);
         // Подумать где хранить стартовый баланс в сезоне, карте(в json или в поле бд)? пока задается статик полем
         result.setBalance(START_BALANCE);
-        //result.setJsonData(generateGameStateData(mapEntity.getJsonData()));
+        result.setJsonData(generateGameStateData(mapEntity.getJsonData()));
         return result;
     }
 
