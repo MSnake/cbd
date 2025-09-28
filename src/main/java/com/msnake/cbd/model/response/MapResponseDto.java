@@ -1,6 +1,6 @@
 package com.msnake.cbd.model.response;
 
-import com.msnake.cbd.model.response.json.MapDataResponseDto;
+import com.msnake.cbd.model.response.json.map.MapDataResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
