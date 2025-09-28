@@ -2,14 +2,15 @@ package com.msnake.cbd.service.entity;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.msnake.cbd.dao.model.entity.GameEventEntity;
-import com.msnake.cbd.dao.model.json.JsonObjectData;
+import com.msnake.cbd.dao.model.json.game.event.DefaultEventData;
+import com.msnake.cbd.dao.model.type.GameEventType;
 import com.msnake.cbd.dao.repository.GameEventR2dbcRepository;
-import com.msnake.cbd.exception.CbdException;
+import com.msnake.cbd.exception.BadRequestException;
 import com.msnake.cbd.mapper.entity.GameEventEntityMapper;
+import com.msnake.cbd.utils.JsonObjectDataUtils;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
-import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -22,56 +23,18 @@ public class GameEventService extends BaseEntityService<GameEventEntity, UUID> {
         this.objectMapper = objectMapper;
     }
 
-    /**
-     * Преобразование JsonObjectData в конкретный тип
-     *
-     * @param jsonData   json объект для преобразования
-     * @param targetType результирующий класс объекта преобразования
-     * @param <T>        результирующий объект преобразования
-     * @return объект после преобразования
-     */
-    public <T> T convertJsonData(JsonObjectData jsonData, Class<T> targetType) {
-        if (Objects.isNull(jsonData) || jsonData.isEmpty()) {
-            return null;
-        }
-        return jsonData.asTargetObject(targetType, objectMapper);
+    public Mono<DefaultEventData> getDefaultEventById(UUID id) {
+        return getTypedEventData(id, GameEventType.DEFAULT);
     }
 
-    /**
-     * Создание JsonObjectData из объекта
-     *
-     * @param data произвольный объект
-     * @return объект JsonObjectData после преобразования
-     */
-    public JsonObjectData createJsonData(Object data) {
-        if (Objects.isNull(data)) {
-            return new JsonObjectData();
-        }
-
-        try {
-            return new JsonObjectData(data, objectMapper);
-        } catch (Exception e) {
-            throw new CbdException("Failed to create JsonObjectData from object",
-                    "Ошибка создания JsonObjectData из произвольного объекта", e);
-        }
-    }
-
-    /**
-     * Создание JsonObjectData из Map
-     *
-     * @param data map для преобразования
-     * @return объект JsonObjectData после преобразования
-     */
-    public JsonObjectData createJsonData(Map<String, Object> data) {
-        if (Objects.isNull(data) || data.isEmpty()) {
-            return new JsonObjectData();
-        }
-
-        try {
-            return new JsonObjectData(data, objectMapper);
-        } catch (Exception e) {
-            throw new CbdException("Failed to create JsonObjectData from map",
-                    "Ошибка создания JsonObjectData из map", e);
-        }
+    public <T> Mono<T> getTypedEventData(UUID id, GameEventType expectedType) {
+        Class<T> targetType = (Class<T>) expectedType.getJsonDataObjectClass();
+        return Mono.deferContextual(Mono::just)
+                .flatMap(ctx -> findById(id))
+                .filter(entity -> expectedType.equals(entity.getEventType()))
+                .switchIfEmpty(Mono.error(new BadRequestException(
+                        "Game event with id = " + id + " have event type different from " + expectedType,
+                        "Игровое событие с заданными идентификатором не соответствует выбранному типу поиска")))
+                .mapNotNull(entity -> JsonObjectDataUtils.convertJsonData(entity.getJsonData(), targetType, objectMapper));
     }
 }
