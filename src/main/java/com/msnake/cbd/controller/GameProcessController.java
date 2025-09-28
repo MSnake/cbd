@@ -1,6 +1,7 @@
 package com.msnake.cbd.controller;
 
-import com.msnake.cbd.dao.model.entity.GameStateEntity;
+import com.msnake.cbd.mapper.entity.GameStateEntityMapper;
+import com.msnake.cbd.model.response.GameStateResponseDto;
 import com.msnake.cbd.service.GameProcessService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.MultiValueMap;
@@ -21,12 +22,14 @@ import static com.msnake.cbd.utils.RequestHeaderUtils.createPlatformHeader;
 public class GameProcessController {
 
     private final GameProcessService service;
+    private final GameStateEntityMapper gameStateEntityMapper;
 
     @PostMapping("/season/{seasonId}/game/init")
-    public Mono<GameStateEntity> initGame(@PathVariable UUID seasonId,
-                                          @RequestHeader MultiValueMap<String, String> httpHeaders) {
+    public Mono<GameStateResponseDto> initGame(@PathVariable UUID seasonId,
+                                               @RequestHeader MultiValueMap<String, String> httpHeaders) {
         return Mono.deferContextual(Mono::just)
-                .flatMap(ctx -> service.initGame(createPlatformHeader(httpHeaders).getPlayerId(), seasonId));
+                .flatMap(ctx -> service.initGame(createPlatformHeader(httpHeaders).getPlayerId(), seasonId))
+                .map(gameStateEntityMapper::entityToResponseDto);
     }
 
     @PostMapping("/season/{seasonId}/unit/{unitId}/buy")
