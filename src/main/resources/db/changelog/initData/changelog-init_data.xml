@@ -6,6 +6,7 @@
     <include file="changelog-0.0-update_table_data-seasons.xml" relativeToChangelogFile="true"/>
     <include file="changelog-0.1-update_table_data-game_units.xml" relativeToChangelogFile="true"/>
     <include file="changelog-0.2-update_table_data-maps.xml" relativeToChangelogFile="true"/>
+    <include file="changelog-0.5-update_table_data-game_events.xml" relativeToChangelogFile="true"/>
     <include file="changelog-0.6-update_table_data-cb_meetings.xml" relativeToChangelogFile="true"/>
     <include file="changelog-0.7-update_table_data-cb_survey_results.xml" relativeToChangelogFile="true"/>
     <include file="changelog-0.8-update_table_data-players_info.xml" relativeToChangelogFile="true"/>
