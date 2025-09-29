@@ -6,6 +6,7 @@ import lombok.Getter;
 @Getter
 public enum ActivityStatus {
     ACTIVE("Активно"),
+    DISABLE("Не активно"),
     BLOCKED("Заблокировано");
 
     private final String description;
