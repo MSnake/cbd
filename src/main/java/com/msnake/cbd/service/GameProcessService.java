@@ -80,8 +80,10 @@ public class GameProcessService {
 
     private Mono<GameStateEntity> createNewGameState(String playerId, UUID seasonId) {
         return Mono.deferContextual(Mono::just)
-                .flatMap(ctx -> mapService.getMapBySeason(seasonId))
-                .map(mapEntity -> gameStateGenerator.generate(playerId, seasonId, mapEntity))
+                .flatMap(ctx -> Mono.zip(
+                        mapService.getMapBySeason(seasonId), gameUnitService.findBySeasonId(seasonId).collectList())
+                )
+                .map(tuple -> gameStateGenerator.generate(playerId, seasonId, tuple.getT1(), tuple.getT2()))
                 .flatMap(gameStateService::create);
     }
 
