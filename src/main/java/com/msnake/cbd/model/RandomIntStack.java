@@ -19,7 +19,6 @@ import java.util.Random;
 public class RandomIntStack {
 
     private final Deque<Integer> stack = new ArrayDeque<>();
-    private final Random random = new Random();
 
     /**
      * Создаем структуру данных со случайными числами в диапазоне [min, max]
@@ -39,6 +38,7 @@ public class RandomIntStack {
         }
 
         for (int i = 0; i < size; i++) {
+            Random random = new Random();
             stack.push(random.nextInt(max - min + 1) + min);
         }
     }
