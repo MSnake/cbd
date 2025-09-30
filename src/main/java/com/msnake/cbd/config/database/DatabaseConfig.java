@@ -1,7 +1,6 @@
 package com.msnake.cbd.config.database;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.msnake.cbd.config.properties.AppDefaultProperties;
 import com.msnake.cbd.dao.converter.ActivationStatusTypeToStringConverter;
 import com.msnake.cbd.dao.converter.ChangeDirectionTypeToStringConverter;
 import com.msnake.cbd.dao.converter.GameEventTypeToStringConverter;
@@ -20,25 +19,18 @@ import com.msnake.cbd.dao.converter.StringToChangeDirectionTypeConverter;
 import com.msnake.cbd.dao.converter.StringToGameEventTypeConverter;
 import com.msnake.cbd.dao.converter.StringToNotificationResultStatusTypeConverter;
 import com.msnake.cbd.dao.converter.StringToPredictionResultStatusTypeConverter;
-import com.msnake.cbd.dao.model.entity.BaseEntity;
 import io.r2dbc.spi.ConnectionFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.r2dbc.convert.R2dbcCustomConversions;
 import org.springframework.data.r2dbc.dialect.PostgresDialect;
-import org.springframework.data.r2dbc.mapping.event.BeforeConvertCallback;
 import org.springframework.r2dbc.connection.R2dbcTransactionManager;
 import org.springframework.transaction.ReactiveTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.transaction.reactive.TransactionalOperator;
-import org.springframework.util.StringUtils;
-import reactor.core.publisher.Mono;
 
-import java.time.Instant;
 import java.util.Arrays;
-import java.util.Objects;
-import java.util.UUID;
 
 @Configuration
 @EnableTransactionManagement
@@ -79,27 +71,5 @@ public class DatabaseConfig {
                         new JsonToJsonObjectDataConverter(objectMapper)
                 )
         );
-    }
-
-    @Bean
-    public BeforeConvertCallback<BaseEntity> beforeConvertCallback(AppDefaultProperties appDefaultProperties) {
-        return (entity, table) -> {
-            Instant now = Instant.now();
-
-            if (Objects.isNull(entity.getId())) {
-                entity.setId(UUID.randomUUID());
-                entity.setCreateTime(now);
-                if (!StringUtils.hasText(entity.getCreateUser())) {
-                    entity.setCreateUser(appDefaultProperties.getUser());
-                }
-            }
-
-            entity.setLastModifyTime(now);
-
-            if (!StringUtils.hasText(entity.getLastModifyUser())) {
-                entity.setLastModifyUser(appDefaultProperties.getUser());
-            }
-            return Mono.just(entity);
-        };
     }
 }
