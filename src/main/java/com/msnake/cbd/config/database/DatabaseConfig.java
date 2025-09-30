@@ -84,21 +84,21 @@ public class DatabaseConfig {
     @Bean
     public BeforeConvertCallback<BaseEntity> beforeConvertCallback(AppDefaultProperties appDefaultProperties) {
         return (entity, table) -> {
+            Instant now = Instant.now();
+
             if (Objects.isNull(entity.getId())) {
                 entity.setId(UUID.randomUUID());
-            }
-            Instant now = Instant.now();
-            if (Objects.isNull(entity.getCreateTime())) {
                 entity.setCreateTime(now);
-            }
-            if (!StringUtils.hasText(entity.getCreateUser())) {
-                entity.setCreateUser(appDefaultProperties.getUser());
-            }
-            if (!StringUtils.hasText(entity.getLastModifyUser())) {
-                entity.setLastModifyUser(appDefaultProperties.getUser());
+                if (!StringUtils.hasText(entity.getCreateUser())) {
+                    entity.setCreateUser(appDefaultProperties.getUser());
+                }
             }
 
             entity.setLastModifyTime(now);
+
+            if (!StringUtils.hasText(entity.getLastModifyUser())) {
+                entity.setLastModifyUser(appDefaultProperties.getUser());
+            }
             return Mono.just(entity);
         };
     }
