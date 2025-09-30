@@ -1,2 +1,2 @@
-id;name;description;active;start_time;end_time;create_time;create_user;last_modify_time;last_modify_user
-04c4f7b5-b3bc-493c-9413-a55ae90469d1;DEFAULT SEASON;Сезон по-умолчанию. Служит для отладки и тестирования;true;1748728800000;1764540000000;1758925013264;CBD;1758925013264;CBD
+id;name;description;start_balance;active;start_time;end_time;create_time;create_user;last_modify_time;last_modify_user
+04c4f7b5-b3bc-493c-9413-a55ae90469d1;DEFAULT SEASON;Сезон по-умолчанию. Служит для отладки и тестирования;200000;true;1748728800000;1764540000000;1758925013264;CBD;1758925013264;CBD

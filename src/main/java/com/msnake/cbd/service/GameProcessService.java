@@ -9,6 +9,7 @@ import com.msnake.cbd.service.entity.GameStateService;
 import com.msnake.cbd.service.entity.GameUnitService;
 import com.msnake.cbd.service.entity.GameUnitStateService;
 import com.msnake.cbd.service.entity.MapService;
+import com.msnake.cbd.service.entity.SeasonService;
 import com.msnake.cbd.service.generator.GameStateGenerator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +25,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class GameProcessService {
 
+    private final SeasonService seasonService;
     private final MapService mapService;
     private final GameUnitService gameUnitService;
     private final GameUnitStateService gameUnitStateService;
@@ -81,9 +83,11 @@ public class GameProcessService {
     private Mono<GameStateEntity> createNewGameState(String playerId, UUID seasonId) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> Mono.zip(
-                        mapService.getMapBySeason(seasonId), gameUnitService.findBySeasonId(seasonId).collectList())
+                        seasonService.findById(seasonId),
+                        mapService.getMapBySeason(seasonId),
+                        gameUnitService.findBySeasonId(seasonId).collectList())
                 )
-                .map(tuple -> gameStateGenerator.generate(playerId, seasonId, tuple.getT1(), tuple.getT2()))
+                .map(tuple -> gameStateGenerator.generate(playerId, tuple.getT1(), tuple.getT2(), tuple.getT3()))
                 .flatMap(gameStateService::create);
     }
 

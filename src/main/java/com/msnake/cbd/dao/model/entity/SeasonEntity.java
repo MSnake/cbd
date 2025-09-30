@@ -29,6 +29,11 @@ public class SeasonEntity extends BaseEntity {
     @Column("description")
     private String description;
     /**
+     * Поле БД - start_balance
+     */
+    @Column("start_balance")
+    private Long startBalance;
+    /**
      * Поле БД - active
      */
     @Column("active")

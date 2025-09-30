@@ -19,6 +19,10 @@ public class SeasonRequestDto implements RequestEntity {
      */
     private String description;
     /**
+     * Стартовый баланс в сезоне
+     */
+    private Long startBalance;
+    /**
      * Маркер текущего сезона
      */
     private Boolean active;

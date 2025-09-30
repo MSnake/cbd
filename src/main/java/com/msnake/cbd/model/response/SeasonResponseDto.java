@@ -31,6 +31,10 @@ public class SeasonResponseDto implements ResponseEntity {
      */
     private String description;
     /**
+     * Стартовый баланс в сезоне
+     */
+    private Long startBalance;
+    /**
      * Маркер текущего сезона
      */
     private Boolean active;

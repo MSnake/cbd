@@ -3,6 +3,7 @@ package com.msnake.cbd.service.generator;
 import com.msnake.cbd.dao.model.entity.GameStateEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.MapEntity;
+import com.msnake.cbd.dao.model.entity.SeasonEntity;
 import com.msnake.cbd.dao.model.json.game.ActivityStatus;
 import com.msnake.cbd.dao.model.json.game.state.GameStateData;
 import com.msnake.cbd.dao.model.json.game.state.GameStateDepartmentInfo;
@@ -21,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -29,23 +29,20 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class GameStateGenerator {
 
-    private static final Long START_BALANCE = 200000L;
-
     /**
      * Формирование сущности объекта игрового состояния типа GameStateEntity
      *
-     * @param playerId  идентификатор игрока
-     * @param seasonId  идентификатор сезона
-     * @param mapEntity объект с информацией о карте типа MapEntity
-     * @param gameUnits список объектов игровых единиц типа GameUnitEntity
+     * @param playerId     идентификатор игрока
+     * @param seasonEntity объект с информацией о сезоне типа SeasonEntity
+     * @param mapEntity    объект с информацией о карте типа MapEntity
+     * @param gameUnits    список объектов игровых единиц типа GameUnitEntity
      * @return сущность объекта игрового состояния типа GameStateEntity
      */
-    public GameStateEntity generate(String playerId, UUID seasonId, MapEntity mapEntity, List<GameUnitEntity> gameUnits) {
+    public GameStateEntity generate(String playerId, SeasonEntity seasonEntity, MapEntity mapEntity, List<GameUnitEntity> gameUnits) {
         GameStateEntity result = new GameStateEntity();
         result.setPlayerId(playerId);
-        result.setSeasonId(seasonId);
-        // Подумать где хранить стартовый баланс в сезоне, карте(в json или в поле бд)? пока задается статик полем
-        result.setBalance(START_BALANCE);
+        result.setSeasonId(seasonEntity.getId());
+        result.setBalance(seasonEntity.getStartBalance());
         result.setJsonData(generateGameStateData(mapEntity.getJsonData(), gameUnits));
         return result;
     }
