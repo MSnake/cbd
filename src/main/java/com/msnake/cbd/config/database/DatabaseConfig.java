@@ -1,6 +1,7 @@
-package com.msnake.cbd.config;
+package com.msnake.cbd.config.database;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.msnake.cbd.config.properties.AppDefaultProperties;
 import com.msnake.cbd.dao.converter.ActivationStatusTypeToStringConverter;
 import com.msnake.cbd.dao.converter.ChangeDirectionTypeToStringConverter;
 import com.msnake.cbd.dao.converter.GameEventTypeToStringConverter;
@@ -44,8 +45,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class DatabaseConfig {
 
-    private static final String DEFAULT_USER = "CBD";
-
     @Bean
     public ReactiveTransactionManager transactionManager(ConnectionFactory connectionFactory) {
         return new R2dbcTransactionManager(connectionFactory);
@@ -83,7 +82,7 @@ public class DatabaseConfig {
     }
 
     @Bean
-    public BeforeConvertCallback<BaseEntity> beforeConvertCallback() {
+    public BeforeConvertCallback<BaseEntity> beforeConvertCallback(AppDefaultProperties appDefaultProperties) {
         return (entity, table) -> {
             if (Objects.isNull(entity.getId())) {
                 entity.setId(UUID.randomUUID());
@@ -92,11 +91,11 @@ public class DatabaseConfig {
             if (Objects.isNull(entity.getCreateTime())) {
                 entity.setCreateTime(now);
             }
-            if (StringUtils.hasText(entity.getCreateUser())) {
-                entity.setCreateUser(DEFAULT_USER);
+            if (!StringUtils.hasText(entity.getCreateUser())) {
+                entity.setCreateUser(appDefaultProperties.getUser());
             }
-            if (StringUtils.hasText(entity.getLastModifyUser())) {
-                entity.setLastModifyUser(DEFAULT_USER);
+            if (!StringUtils.hasText(entity.getLastModifyUser())) {
+                entity.setLastModifyUser(appDefaultProperties.getUser());
             }
 
             entity.setLastModifyTime(now);

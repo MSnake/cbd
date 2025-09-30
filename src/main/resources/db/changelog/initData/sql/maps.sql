@@ -3,7 +3,7 @@ INSERT INTO cbd.maps (id, name, description, season_id, areas_count, json_data, 
 VALUES ('b8eef2db-acc9-46c8-aab1-ecfd84f1de8c', 'ЦБД',
         'Стартовая карта для отладки и тестирования в рамках разработки проекта ЦБД',
         '04c4f7b5-b3bc-493c-9413-a55ae90469d1', 1, '{
-    "floors": [
+    "spaces": [
       {
         "rank": 1,
         "stage": 1,

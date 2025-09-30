@@ -10,5 +10,5 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 public class MapData {
-    private List<MapFloorInfo> floors;
+    private List<MapSpaceInfo> spaces;
 }

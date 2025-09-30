@@ -2,7 +2,7 @@ package com.msnake.cbd.model.request.json;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.msnake.cbd.config.JsonObjectDataRequestDtoDeserializer;
+import com.msnake.cbd.config.jackson.JsonObjectDataRequestDtoDeserializer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

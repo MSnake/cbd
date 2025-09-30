@@ -1,4 +1,4 @@
-package com.msnake.cbd.config;
+package com.msnake.cbd.config.jackson;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.DeserializationFeature;

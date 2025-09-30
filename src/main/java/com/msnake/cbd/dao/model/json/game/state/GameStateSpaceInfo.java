@@ -1,4 +1,4 @@
-package com.msnake.cbd.model.response.json.game.state;
+package com.msnake.cbd.dao.model.json.game.state;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,9 +9,9 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class GameStateFloorInfoResponseDto {
+public class GameStateSpaceInfo {
     private Integer rank;
     private Integer stage;
     private Integer areaIndex;
-    private List<GameStateDepartmentInfoResponseDto> departments;
+    private List<GameStateDepartmentInfo> departments;
 }

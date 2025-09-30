@@ -1,4 +1,4 @@
-package com.msnake.cbd.dao.model.json.map;
+package com.msnake.cbd.model.response.json.map;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class MapFloorInfo {
+public class MapSpaceInfoResponseDto {
     private Integer width;
     private Integer height;
     private Integer rank;

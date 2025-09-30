@@ -1,4 +1,4 @@
-package com.msnake.cbd.config;
+package com.msnake.cbd.config.jackson;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
@@ -15,7 +15,7 @@ public class JsonObjectDataRequestDtoDeserializer extends StdDeserializer<JsonOb
     }
 
     @Override
-    public JsonObjectDataRequestDto deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+    public JsonObjectDataRequestDto deserialize(JsonParser p, DeserializationContext ctx) throws IOException {
         JsonNode node = p.readValueAsTree();
         return new JsonObjectDataRequestDto(node);
     }

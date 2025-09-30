@@ -10,5 +10,5 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 public class GameStateDataResponseDto {
-    private List<GameStateFloorInfoResponseDto> floors;
+    private List<GameStateSpaceInfoResponseDto> spaces;
 }

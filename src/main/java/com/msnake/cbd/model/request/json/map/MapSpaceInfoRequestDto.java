@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class MapFloorInfoRequestDto {
+public class MapSpaceInfoRequestDto {
     private Integer width;
     private Integer height;
     private Integer rank;

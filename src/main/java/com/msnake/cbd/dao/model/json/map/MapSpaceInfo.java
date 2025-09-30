@@ -1,17 +1,18 @@
-package com.msnake.cbd.model.request.json.game.state;
+package com.msnake.cbd.dao.model.json.map;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.List;
-
 @Getter
 @Setter
 @NoArgsConstructor
-public class GameStateFloorInfoRequestDto {
+public class MapSpaceInfo {
+    private Integer width;
+    private Integer height;
     private Integer rank;
     private Integer stage;
     private Integer areaIndex;
-    private List<GameStateDepartmentInfoRequestDto> departments;
+    private Integer unitsCount;
+    private Boolean ordering;
 }

@@ -1,4 +1,4 @@
-package com.msnake.cbd.config;
+package com.msnake.cbd.config.database;
 
 import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.beans.factory.annotation.Value;
