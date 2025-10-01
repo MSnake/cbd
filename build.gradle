@@ -40,6 +40,9 @@ dependencies {
     implementation 'org.postgresql:postgresql'          // JDBC, нужен для генерации jOOQ и Liquibase
     implementation 'org.postgresql:r2dbc-postgresql'    // R2DBC, для WebFlux
 
+    // Springdoc OpenAPI для WebFlux
+    implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:2.8.13'
+
     // Jackson для JSONB и даты/времени
     implementation 'com.fasterxml.jackson.core:jackson-databind'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
