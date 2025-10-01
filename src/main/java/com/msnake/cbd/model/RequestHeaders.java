@@ -16,7 +16,11 @@ public class RequestHeaders {
     /**
      * Название заголовка с информацией об идентификаторе игрока/клиента
      */
-    private static final String PLAYER_ID_HEADER_NAME = "clientId";
+    public static final String PLAYER_ID_HEADER_NAME = "clientId";
+    /**
+     * Идентификатор запроса
+     */
+    public static final String REQUEST_ID_HEADER_NAME = "requestId ";
     /**
      * Список всех заголовков в запросе
      */

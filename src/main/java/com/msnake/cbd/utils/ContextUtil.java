@@ -9,4 +9,5 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ContextUtil {
     public static final String USER_ID_PARAM = "clientId";
+    public static final String REQUEST_ID_PARAM = "requestId";
 }
