@@ -8,6 +8,7 @@ import com.msnake.cbd.mapper.entity.GameUnitStateEntityMapper;
 import com.msnake.cbd.mapper.function.GameUnitStateLevelUpEntityMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.UUID;
@@ -39,6 +40,16 @@ public class GameUnitStateService extends BaseEntityService<GameUnitStateEntity,
                         "для игрока {} в сезоне с идентификатором {}", gameUnit.getId(), playerId, seasonId, error));
     }
 
+    public Flux<GameUnitStateEntity> findBySeasonForPlayer(String playerId, UUID seasonId) {
+        return Mono.deferContextual(Mono::just)
+                .flatMapMany(ctx -> repository.findByPlayerIdAndSeasonId(playerId, seasonId))
+                .doOnNext(entity -> log.trace("Найдено состояние игровой единицы с идентификатором: {}", entity.getId()))
+                .doOnComplete(() -> log.debug("Успешное получение состояний игровых единиц из БД по идентификатору " +
+                        " сезона {} и идентификатору игрока {}", seasonId, playerId))
+                .doOnError(error -> log.debug("Произошла ошибка при поиске состояний игровых единиц в БД по идентификатору " +
+                        " сезона {} и идентификатору игрока {}", seasonId, playerId, error));
+    }
+
     public Mono<GameUnitStateEntity> getBySeasonAndUnitForPlayer(String playerId, UUID seasonId, UUID unitId) {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> repository.findByPlayerIdAndSeasonIdAndGameUnitId(playerId, seasonId, unitId))
@@ -47,8 +58,8 @@ public class GameUnitStateService extends BaseEntityService<GameUnitStateEntity,
                         "Состояние игровой единицы с заданным идентификатором игровой единицы, идентификатором сезона для игрока не найдена")))
                 .doOnSuccess(it -> log.debug("Успешное получение состояния игровой единицы из БД по идентификатору " +
                         "игровой единицы {}, идентификатору сезона {} и идентификатору игрока {}", unitId, seasonId, playerId))
-                .doOnError(it -> log.debug("Произошла ошибка при поиске состояния игровой единицы в БД по идентификатору " +
-                        "игровой единицы {}, идентификатору сезона {} и идентификатору игрока {}", unitId, seasonId, playerId, it));
+                .doOnError(error -> log.debug("Произошла ошибка при поиске состояния игровой единицы в БД по идентификатору " +
+                        "игровой единицы {}, идентификатору сезона {} и идентификатору игрока {}", unitId, seasonId, playerId, error));
     }
 
     public Mono<GameUnitStateEntity> levelUp(GameUnitStateEntity sourceGameUnitState) {
