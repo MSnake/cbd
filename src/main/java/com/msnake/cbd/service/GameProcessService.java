@@ -5,6 +5,7 @@ import com.msnake.cbd.dao.model.entity.GameUnitEntity;
 import com.msnake.cbd.dao.model.entity.GameUnitStateEntity;
 import com.msnake.cbd.exception.ImpossibleOperationException;
 import com.msnake.cbd.exception.NotFoundException;
+import com.msnake.cbd.model.InitGameResult;
 import com.msnake.cbd.service.entity.GameStateService;
 import com.msnake.cbd.service.entity.GameUnitService;
 import com.msnake.cbd.service.entity.GameUnitStateService;
@@ -33,15 +34,25 @@ public class GameProcessService {
     private final GameStateGenerator gameStateGenerator;
 
     @Transactional
-    public Mono<GameStateEntity> initGame(String playerId, UUID seasonId) {
+    public Mono<InitGameResult> initGame(String playerId, UUID seasonId) {
         return Mono.deferContextual(Mono::just)
-                .flatMap(ctx -> gameStateService.getGameStateBySeason(playerId, seasonId)
-                        .onErrorResume(NotFoundException.class, e -> {
-                            // Если не найдено - создаем новый GameState
-                            log.debug("GameState not found for player {} and season {}, creating new one", playerId, seasonId);
-                            return createNewGameState(playerId, seasonId);
-                        })
-                );
+                .doOnNext(ctx -> log.debug("Инициализация игрового состояния для игрока {} в сезоне {}", playerId, seasonId))
+                .flatMap(ctx -> getOrCreateGameState(playerId, seasonId))
+                .flatMap(gameStateEntity -> Mono.zip(
+                                Mono.just(gameStateEntity),
+                                mapService.getMapBySeason(seasonId),
+                                gameUnitStateService.findBySeasonForPlayer(playerId, seasonId).collectList()
+                        )
+                )
+                .map(tuple -> InitGameResult.builder()
+                        .gameStateEntity(tuple.getT1())
+                        .mapEntity(tuple.getT2())
+                        .gameUnitStateEntityList(tuple.getT3()).build()
+                )
+                .doOnSuccess(result -> log.info("Успешная инициализация игрового состояния для игрока {} в сезоне {} с {} игровыми единицами",
+                        playerId, seasonId, result.getGameUnitStateEntityList().size()))
+                .doOnError(error -> log.error("Ошибка при инициализации игрового состояния для игрока {} в сезоне {}. Подробнее: {}",
+                        playerId, seasonId, error.getMessage(), error));
     }
 
     @Transactional
@@ -49,8 +60,9 @@ public class GameProcessService {
         return Mono.deferContextual(Mono::just)
                 .flatMap(ctx -> gameUnitService.getGameUnitBySeason(unitId, seasonId))
                 .flatMap(gameUnit -> buyUnit(playerId, seasonId, gameUnit))
-                .doOnSuccess(it -> log.info("Successfully purchased unit {} in season {} for player {}", unitId, seasonId, playerId))
-                .doOnError(error -> log.error("Failed to purchase unit {} in season {} for player {}: {}", unitId, seasonId, playerId, error.getMessage()))
+                .doOnSuccess(it -> log.info("Успешная покупка игровой единицы с идентификатором {} в сезоне {} для игрока {}", unitId, seasonId, playerId))
+                .doOnError(error -> log.error("Ошибка при покупке игровой единицы с идентификатором {} в сезоне {} для игрока {}. Подробнее: {}",
+                        unitId, seasonId, playerId, error.getMessage()))
                 .then();
     }
 
@@ -62,8 +74,9 @@ public class GameProcessService {
                 .switchIfEmpty(Mono.error(new ImpossibleOperationException("Upgrade unit state level operation not available cause level up time has not been reached",
                         "Повышение уровня состояния игровой единицы недоступно в связи с тем, что время обновления еще не наступило")))
                 .flatMap(gameUnitState -> levelUpGameUnitState(playerId, seasonId, gameUnitState))
-                .doOnSuccess(it -> log.info("Successfully up level for unit {} in season {} for player {}", unitId, seasonId, playerId))
-                .doOnError(error -> log.error("Failed to up level for unit {} in season {} for player {}: {}", unitId, seasonId, playerId, error.getMessage()))
+                .doOnSuccess(it -> log.info("Успешное повышение уровня игровой единицы {} в сезоне {} для игрока {}", unitId, seasonId, playerId))
+                .doOnError(error -> log.error("Ошибка при повышении уровня игровой единицы {} в сезоне {} для игрока {}. Подробнее: {}",
+                        unitId, seasonId, playerId, error.getMessage()))
                 .then();
     }
 
@@ -75,10 +88,21 @@ public class GameProcessService {
                 .switchIfEmpty(Mono.error(new ImpossibleOperationException("Collect earning operation not available cause earning time has not been reached",
                         "Сбор прибыли недоступен в связи с тем, что время сбора прибыли еще не наступило")))
                 .flatMap(gameUnitState -> collectEarning(playerId, seasonId, gameUnitState))
-                .doOnSuccess(it -> log.info("Successfully collect earning for unit {} in season {} for player {}", unitId, seasonId, playerId))
-                .doOnError(error -> log.error("Failed to collect earning for unit {} in season {} for player {}: {}", unitId, seasonId, playerId, error.getMessage()))
+                .doOnSuccess(it -> log.info("Успешный сбор прибыли с игровой единицы {} в сезоне {} для игрока {}", unitId, seasonId, playerId))
+                .doOnError(error -> log.error("Ошибка при сборе прибыли с игровой единицы {} в сезоне {} для игрока {}. Подробнее: {}",
+                        unitId, seasonId, playerId, error.getMessage()))
                 .then();
     }
+
+    private Mono<GameStateEntity> getOrCreateGameState(String playerId, UUID seasonId) {
+        return gameStateService.getGameStateBySeason(playerId, seasonId)
+                .onErrorResume(NotFoundException.class, e -> {
+                    log.debug("Не найдено существующее игровое состояние для игрока {} в сезоне {}. \n" +
+                            "Приступаю к созданию нового игрового состояния для игрока {} в сезоне {}", playerId, seasonId, playerId, seasonId);
+                    return createNewGameState(playerId, seasonId);
+                });
+    }
+
 
     private Mono<GameStateEntity> createNewGameState(String playerId, UUID seasonId) {
         return Mono.deferContextual(Mono::just)
