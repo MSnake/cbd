@@ -34,25 +34,29 @@ public class AuditingEntityCallback implements BeforeConvertCallback<BaseEntity>
     @Override
     @NonNull
     public Publisher<BaseEntity> onBeforeConvert(@NonNull BaseEntity entity, @NonNull SqlIdentifier table) {
-        applyAudit(entity);
-        return Mono.just(entity);
+        // Используем deferContextual, чтобы достать reactive context
+        return Mono.deferContextual(ctx -> {
+            applyAudit(entity, ctx);
+            return Mono.just(entity);
+        });
     }
 
-    private void applyAudit(BaseEntity entity) {
+    private void applyAudit(BaseEntity entity, ContextView ctx) {
         Instant now = Instant.now();
 
         if (Objects.isNull(entity.getId())) {
             entity.setId(UUID.randomUUID());
             entity.setCreateTime(now);
             if (!StringUtils.hasText(entity.getCreateUser())) {
-                entity.setCreateUser(appDefaultProperties.getUser());
+
+                entity.setCreateUser(getCurrentUser(ctx));
             }
         }
 
         entity.setLastModifyTime(now);
 
         if (!StringUtils.hasText(entity.getLastModifyUser())) {
-            entity.setLastModifyUser(appDefaultProperties.getUser());
+            entity.setLastModifyUser(getCurrentUser(ctx));
         }
     }
 
