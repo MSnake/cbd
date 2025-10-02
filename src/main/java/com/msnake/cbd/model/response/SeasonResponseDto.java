@@ -1,11 +1,11 @@
 package com.msnake.cbd.model.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
-import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,9 +15,8 @@ import java.util.UUID;
 @SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table("seasons")
+@Schema(description = "Информация о сезоне")
 public class SeasonResponseDto implements ResponseEntity {
-
     /**
      * Идентификатор записи
      */

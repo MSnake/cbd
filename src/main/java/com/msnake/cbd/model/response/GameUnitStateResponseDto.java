@@ -1,6 +1,7 @@
 package com.msnake.cbd.model.response;
 
 import com.msnake.cbd.dao.model.type.ActivationStatusType;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,6 +12,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
+@Schema(description = "Информация об игровой единице игрока в сезоне")
 public class GameUnitStateResponseDto implements ResponseEntity {
     /**
      * Идентификатор записи

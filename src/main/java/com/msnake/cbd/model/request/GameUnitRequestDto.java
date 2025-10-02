@@ -1,5 +1,6 @@
 package com.msnake.cbd.model.request;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
+@Schema(description = "Информация об игровой единице сезона")
 public class GameUnitRequestDto implements RequestEntity {
     /**
      * Код игровой единицы

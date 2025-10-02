@@ -1,5 +1,6 @@
 package com.msnake.cbd.model.response.json.game.event;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,6 +12,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
+@Schema(description = "Информация о демонстративном игровом событии")
 public class DefaultEventDataResponseDto {
     private String stringEventValue;
     private Integer integerEventValue;
