@@ -13,88 +13,167 @@ import java.util.UUID;
 @NoArgsConstructor
 @Schema(description = "Информация об игровой единице сезона")
 public class GameUnitResponseDto implements ResponseEntity {
-    /**
-     * Идентификатор записи
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи (UUID)",
+            example = "f1e7ae1b-c2ab-47b0-b323-2abd5cd7df40",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID id;
-    /**
-     * Код игровой единицы
-     */
+    @Schema(
+            description = "Код игровой единицы",
+            example = "depositDepartment",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String code;
-    /**
-     * Название игровой единицы
-     */
+    @Schema(
+            description = "Название игровой единицы",
+            example = "Отдел депозитов физических лиц",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String name;
-    /**
-     * Описание игровой единицы
-     */
+    @Schema(
+            description = "Описание игровой единицы",
+            example = "Отдел, который принимает вклады от частных клиентов",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String description;
-    /**
-     * Информация об игровой единице/обучающая информация
-     */
+    @Schema(
+            description = "Информация об игровой единице/обучающая информация с html разметкой",
+            example = """
+                    <h2>Депозиты физических лиц</h2>
+                    <p>Это деньги, которые обычные люди доверяют банкам хранить под процент.</p>
+                    """,
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String infoText;
-    /**
-     * Идентификатор записи сезона
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи сезона (UUID)",
+            example = "04c4f7b5-b3bc-493c-9413-a55ae90469d1",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID seasonId;
-    /**
-     * Зона размещения(начинается с 1)
-     */
+    @Schema(
+            description = "Индекс игрового пространства/области, в котором размещается игровая единицы",
+            example = "1",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer placementArea;
-    /**
-     * Сложность игровой единицы(начинается с 1)
-     */
+    @Schema(
+            description = "Ранг/уровень сложности игровой единицы",
+            example = "1",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer rank;
-    /**
-     * Порядок размещения
-     */
+    @Schema(
+            description = "Порядок размещения игровой единицы",
+            example = "3",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer lineOrdering;
-    /**
-     * Стоимость покупки
-     */
+    @Schema(
+            description = "Стоимость покупки игровой единицы",
+            example = "2500",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Long baseCost;
-    /**
-     * Множитель увеличения стоимости улучшения
-     */
+    @Schema(
+            description = """
+                    Множитель увеличения стоимости улучшения игровой единицы
+                    Значение 100 обозначает множитель равный 1 (множитель, который не меняет стоимость)
+                    Значение 125 обозначает множитель равный 1,25 (множитель, который меняет стоимость увеличивая ее на четверть)
+                    """,
+            example = "125",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer upgradeCostRate;
-    /**
-     * Базовый показатель времени перезарядки улучшения в секундах
-     */
+    @Schema(
+            description = "Базовый показатель времени перезарядки улучшения игровой единицы (в секундах)",
+            example = "90",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer baseUpgradeCoolDown;
-    /**
-     * Множитель увеличения времени перезарядки улучшения в секундах
-     */
+    @Schema(
+            description = """
+                    Множитель увеличения времени перезарядки улучшения игровой единицы
+                    Значение 100 обозначает множитель равный 1 (множитель, который не меняет время перезарядки)
+                    Значение 125 обозначает множитель равный 1,25 (множитель, который меняет время перезарядки увеличивая его на четверть)
+                    """,
+            example = "125",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer upgradeCoolDownRate;
-    /**
-     * Базовый доход
-     */
+    @Schema(
+            description = "Базовый доход игровой единицы",
+            example = "300",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Long baseIncome;
-    /**
-     * Множитель увеличения дохода
-     */
+    @Schema(
+            description = """
+                    Множитель увеличения дохода игровой единицы
+                    Значение 100 обозначает множитель равный 1 (множитель, который не меняет доход)
+                    Значение 125 обозначает множитель равный 1,25 (множитель, который меняет доход увеличивая его на четверть)
+                    """,
+            example = "125",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer incomeRate;
-    /**
-     * Базовый показатель времени перезарядки выплаты дохода в секундах
-     */
+    @Schema(
+            description = "Базовый показатель времени перезарядки выплаты дохода игровой единицы (в секундах)",
+            example = "125",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer baseIncomeCoolDown;
     /**
      * Множитель увеличения времени перезарядки выплаты дохода
      */
+    @Schema(
+            description = """
+                    Множитель увеличения времени перезарядки выплаты дохода игровой единицы
+                    Значение 100 обозначает множитель равный 1 (множитель, который не меняет время перезарядки выплаты дохода)
+                    Значение 125 обозначает множитель равный 1,25 (множитель, который меняет время перезарядки выплаты дохода увеличивая его на четверть)
+                    """,
+            example = "125",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer incomeCoolDownRate;
-    /**
-     * Дата/Время создания записи в UTC
-     */
+    @Schema(
+            description = "Дата/время создания записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:34:56Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant createTime;
-    /**
-     * Идентификатор пользователя, который создал запись
-     */
+    @Schema(
+            description = "Идентификатор пользователя, который создал запись",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String createUser;
-    /**
-     * Дата/Время последнего изменения записи в UTC
-     */
+    @Schema(
+            description = "Дата/время последнего изменения записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:45:01Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant lastModifyTime;
-    /**
-     * Идентификатор пользователя, осуществившего последнее изменение записи
-     */
+    @Schema(
+            description = "Идентификатор пользователя, осуществившего последнее изменение записи",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String lastModifyUser;
 }
