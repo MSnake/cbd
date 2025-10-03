@@ -18,44 +18,67 @@ import java.util.UUID;
 @AllArgsConstructor
 @Schema(description = "Информация о карте сезона")
 public class MapResponseDto implements ResponseEntity {
-    /**
-     * Идентификатор записи
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи (UUID)",
+            example = "04c4f7b5-b3bc-493c-9413-a55ae90469d1",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID id;
-    /**
-     * Название карты
-     */
+    @Schema(
+            description = "Название карты",
+            example = "ЦБД",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String name;
-    /**
-     * Описание карты
-     */
+    @Schema(
+            description = "Описание карты",
+            example = "Стартовая карта"
+    )
     private String description;
-    /**
-     * Идентификатор записи сезона
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи сезона (UUID)",
+            example = "04c4f7b5-b3bc-493c-9413-a55ae90469d1",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID seasonId;
-    /**
-     * Количество зон на карте(начинается с 1)
-     */
+    @Schema(
+            description = "Количество зон на карте",
+            example = "3",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer areasCount;
-    /**
-     * Данные карты в json формате
-     */
+    @Schema(
+            description = "JSON-данные и информацией о карте",
+            implementation = MapDataResponseDto.class
+    )
     private MapDataResponseDto jsonData;
-    /**
-     * Дата/Время создания записи в UTC
-     */
+    @Schema(
+            description = "Дата/время создания записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:34:56Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant createTime;
-    /**
-     * Идентификатор пользователя, который создал запись
-     */
+    @Schema(
+            description = "Идентификатор пользователя, который создал запись",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String createUser;
-    /**
-     * Дата/Время последнего изменения записи в UTC
-     */
+    @Schema(
+            description = "Дата/время последнего изменения записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:45:01Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant lastModifyTime;
-    /**
-     * Идентификатор пользователя, осуществившего последнее изменение записи
-     */
+    @Schema(
+            description = "Идентификатор пользователя, осуществившего последнее изменение записи",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String lastModifyUser;
 }
