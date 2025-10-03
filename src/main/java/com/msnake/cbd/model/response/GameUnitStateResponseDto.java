@@ -14,72 +14,125 @@ import java.util.UUID;
 @NoArgsConstructor
 @Schema(description = "Информация об игровой единице игрока в сезоне")
 public class GameUnitStateResponseDto implements ResponseEntity {
-    /**
-     * Идентификатор записи
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи (UUID)",
+            example = "f1e7ae1b-c2ab-47b0-b323-2abd5cd7df40",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID id;
-    /**
-     * Идентификатор игрока/клиента
-     */
+    @Schema(
+            description = "Идентификатор игрока/клиента",
+            example = "TSTPLID",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String playerId;
-    /**
-     * Идентификатор записи сезона
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи сезона (UUID)",
+            example = "04c4f7b5-b3bc-493c-9413-a55ae90469d1",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID seasonId;
-    /**
-     * Идентификатор записи игровой единицы
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи игровой единицы (UUID)",
+            example = "081d2d2c-5e04-4b93-820a-f7d826fd7a93",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID gameUnitId;
-    /**
-     * Уровень игровой единицы(начинается с 1)
-     */
+    @Schema(
+            description = "Уровень игровой единицы",
+            example = "3",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer level;
-    /**
-     * Сумма вложений
-     */
+    @Schema(
+            description = "Сумма вложений в игровую единицу",
+            example = "2500",
+            minimum = "0",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Long amount;
-    /**
-     * Доход
-     */
+    @Schema(
+            description = "Доход от игровой единицы",
+            example = "350",
+            minimum = "0",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Long earning;
-    /**
-     * Время перезарядки выплаты дохода в секундах
-     */
+    @Schema(
+            description = "Время перезарядки выплаты дохода игровой единицой (в секундах)",
+            example = "60",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer earningCoolDown;
-    /**
-     * Время в UTC когда можно когда можно получить награду
-     */
+    @Schema(
+            description = "Дата/время когда можно получить накопленный доход от игровой единицы (UTC, ISO-8601)",
+            example = "2025-11-02T16:15:42Z",
+            format = "date-time",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Instant earningTime;
-    /**
-     * Стоимость повышения уровня
-     */
+    @Schema(
+            description = "Стоимость повышения уровня игровой единицы",
+            example = "380",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Long levelUpCost;
-    /**
-     * Время перезарядки повышения уровня в секундах
-     */
+    @Schema(
+            description = "Время перезарядки повышения уровня игровой единицы (в секундах)",
+            example = "45",
+            minimum = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer levelUpCoolDown;
-    /**
-     * Время в UTC когда можно повысить уровень
-     */
+    @Schema(
+            description = "Дата/время когда можно повысить уровень игровой единицы (UTC, ISO-8601)",
+            example = "2025-12-02T13:25:08Z",
+            format = "date-time",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Instant levelUpTime;
-    /**
-     * Статус активации
-     */
+    @Schema(
+            description = """
+                    Статус объекта:\s
+                    - ACTIVE — Активно/доступно
+                    - DISABLE — Не активно/не доступно
+                    - BLOCKED — Заблокировано
+                    """,
+            example = "ACTIVE",
+            allowableValues = {"ACTIVE", "DISABLE"},
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private ActivationStatusType status;
-    /**
-     * Дата/Время создания записи в UTC
-     */
+    @Schema(
+            description = "Дата/время создания записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:34:56Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant createTime;
-    /**
-     * Идентификатор пользователя, который создал запись
-     */
+    @Schema(
+            description = "Идентификатор пользователя, который создал запись",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String createUser;
-    /**
-     * Дата/Время последнего изменения записи в UTC
-     */
+    @Schema(
+            description = "Дата/время последнего изменения записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:45:01Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant lastModifyTime;
-    /**
-     * Идентификатор пользователя, осуществившего последнее изменение записи
-     */
+    @Schema(
+            description = "Идентификатор пользователя, осуществившего последнее изменение записи",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String lastModifyUser;
 }
