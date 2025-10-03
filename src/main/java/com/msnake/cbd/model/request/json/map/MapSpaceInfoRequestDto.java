@@ -53,7 +53,11 @@ public class MapSpaceInfoRequestDto {
     )
     private Integer unitsCount;
     @Schema(
-            description = "Флаг порядка следования пространства (true — упорядочено, false — произвольно)",
+            description = """
+                    Флаг указывающий на характер порядка следования игровых единиц в игровом пространстве/области:\s
+                     - true — упорядочено,
+                     - false — произвольно
+                    """,
             example = "true",
             requiredMode = Schema.RequiredMode.REQUIRED
     )

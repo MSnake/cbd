@@ -46,14 +46,18 @@ public class MapSpaceInfoResponseDto {
     )
     private Integer areaIndex;
     @Schema(
-            description = "Количество игровых единиц, размещённых в пространстве",
+            description = "Количество игровых единиц, которые могут быть размещены в игровом пространстве/области",
             example = "6",
             minimum = "0",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
     private Integer unitsCount;
     @Schema(
-            description = "Флаг порядка следования пространства (true — упорядочено, false — произвольно)",
+            description = """
+                    Флаг указывающий на характер порядка следования игровых единиц в игровом пространстве/области:\s
+                     - true — упорядочено,
+                     - false — произвольно
+                    """,
             example = "true",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
