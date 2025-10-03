@@ -95,9 +95,10 @@ public class GameUnitStateRequestDto implements RequestEntity {
                     Статус объекта:\s
                     - ACTIVE — Активно/доступно
                     - DISABLE — Не активно/не доступно
+                    - BLOCKED — Заблокировано
                     """,
             example = "ACTIVE",
-            allowableValues = {"ACTIVE", "DISABLE"},
+            allowableValues = {"ACTIVE", "DISABLE", "BLOCKED"},
             requiredMode = Schema.RequiredMode.REQUIRED
     )
     private ActivationStatusType status;
