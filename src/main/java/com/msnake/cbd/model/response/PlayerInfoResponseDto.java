@@ -13,52 +13,75 @@ import java.util.UUID;
 @NoArgsConstructor
 @Schema(description = "Информация об игроке")
 public class PlayerInfoResponseDto implements ResponseEntity {
-    /**
-     * Идентификатор записи
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи (UUID)",
+            example = "5e4f0392-142b-43b6-8138-14bb731a00f3",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID id;
-    /**
-     * Идентификатор игрока/клиента
-     */
+    @Schema(
+            description = "Идентификатор игрока/клиента",
+            example = "TSTPLID",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String playerId;
-    /**
-     * Имя
-     */
+    @Schema(
+            description = "Имя игрока/клиента",
+            example = "Иван",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String firstName;
-    /**
-     * Фамилия
-     */
+    @Schema(
+            description = "Фамилия игрока/клиента",
+            example = "Иванов",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String lastName;
-    /**
-     * Отчество
-     */
+    @Schema(
+            description = "Отчество игрока/клиента",
+            example = "Иванович"
+    )
     private String middleName;
-    /**
-     * Полное имя
-     */
+    @Schema(
+            description = "Полное имя игрока/клиента",
+            example = "Иванович"
+    )
     private String fullName;
-    /**
-     * Никнейм
-     */
+    @Schema(
+            description = "Никнейм игрока/клиента",
+            example = "Иванович"
+    )
     private String nickname;
-    /**
-     * Электронная почта
-     */
+    @Schema(
+            description = "Электронная почта игрока/клиента",
+            example = "Иванович"
+    )
     private String email;
-    /**
-     * Дата/Время создания записи в UTC
-     */
+    @Schema(
+            description = "Дата/время создания записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:34:56Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant createTime;
-    /**
-     * Идентификатор пользователя, который создал запись
-     */
+    @Schema(
+            description = "Идентификатор пользователя, который создал запись",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String createUser;
-    /**
-     * Дата/Время последнего изменения записи в UTC
-     */
+    @Schema(
+            description = "Дата/время последнего изменения записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:45:01Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant lastModifyTime;
-    /**
-     * Идентификатор пользователя, осуществившего последнее изменение записи
-     */
+    @Schema(
+            description = "Идентификатор пользователя, осуществившего последнее изменение записи",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String lastModifyUser;
 }

@@ -10,32 +10,42 @@ import lombok.Setter;
 @NoArgsConstructor
 @Schema(description = "Информация об игроке")
 public class PlayerInfoRequestDto implements RequestEntity {
-    /**
-     * Идентификатор игрока/клиента
-     */
+    @Schema(
+            description = "Идентификатор игрока/клиента",
+            example = "TSTPLID",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String playerId;
-    /**
-     * Имя
-     */
+    @Schema(
+            description = "Имя игрока/клиента",
+            example = "Иван",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String firstName;
-    /**
-     * Фамилия
-     */
+    @Schema(
+            description = "Фамилия игрока/клиента",
+            example = "Иванов",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String lastName;
-    /**
-     * Отчество
-     */
+    @Schema(
+            description = "Отчество игрока/клиента",
+            example = "Иванович"
+    )
     private String middleName;
-    /**
-     * Полное имя
-     */
+    @Schema(
+            description = "Полное имя игрока/клиента",
+            example = "Иванович"
+    )
     private String fullName;
-    /**
-     * Никнейм
-     */
+    @Schema(
+            description = "Никнейм игрока/клиента",
+            example = "Иванович"
+    )
     private String nickname;
-    /**
-     * Электронная почта
-     */
+    @Schema(
+            description = "Электронная почта игрока/клиента",
+            example = "Иванович"
+    )
     private String email;
 }
