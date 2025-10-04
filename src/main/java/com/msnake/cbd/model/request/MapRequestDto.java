@@ -39,7 +39,7 @@ public class MapRequestDto implements RequestEntity {
     )
     private Integer areasCount;
     @Schema(
-            description = "JSON-данные и информацией о карте",
+            description = "JSON-данные с информацией о карте",
             implementation = MapDataResponseDto.class
     )
     private MapDataResponseDto jsonData;
