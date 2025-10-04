@@ -15,7 +15,7 @@ import java.util.UUID;
 public class GameUnitResponseDto implements ResponseEntity {
     @Schema(
             description = "Уникальный идентификатор записи (UUID)",
-            example = "f1e7ae1b-c2ab-47b0-b323-2abd5cd7df40",
+            example = "081d2d2c-5e04-4b93-820a-f7d826fd7a93",
             format = "uuid",
             requiredMode = Schema.RequiredMode.REQUIRED
     )

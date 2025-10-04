@@ -15,7 +15,11 @@ import lombok.Setter;
 @Schema(description = "Информация об объекте произвольной структуры")
 public class JsonObjectDataResponseDto {
     @JsonValue
-    @Schema(description = "JSON-данные произвольной структуры. " +
-            "Хранятся в корневом узле. Узел data следует игнорировать")
+    @Schema(description = """
+            JSON-данные произвольной структуры.
+            
+            Хранятся в корневом узле. Узел data следует игнорировать.
+            """
+    )
     private JsonNode data;
 }
