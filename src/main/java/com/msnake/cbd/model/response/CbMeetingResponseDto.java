@@ -14,40 +14,69 @@ import java.util.UUID;
 @NoArgsConstructor
 @Schema(description = "Информация о заседании Центробанка")
 public class CbMeetingResponseDto implements ResponseEntity {
-    /**
-     * Идентификатор записи
-     */
+    @Schema(
+            description = "Уникальный идентификатор записи (UUID)",
+            example = "546022f2-377d-492b-8299-7acd26baf29e",
+            format = "uuid",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private UUID id;
-    /**
-     * Время заседания в UTC
-     */
+    @Schema(
+            description = "Дата/время заседания Центробанка (UTC, ISO-8601)",
+            example = "2025-09-15T10:00:00Z",
+            format = "date-time",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Instant meetingTime;
-    /**
-     * Награда
-     */
+    @Schema(
+            description = "Награда за успешное предсказание изменения ставки",
+            example = "500",
+            minimum = "0",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Long reward;
-    /**
-     * Направление изменения ставки Центробанка
-     */
+    @Schema(
+            description = """
+                    Направление изменения ставки Центробанка:\s
+                    - INCREASED — Увеличение
+                    - DECREASED — Снижение
+                    - UNCHANGED — Без изменений
+                    - UNKNOWN — Не известно
+                    """,
+            example = "UNKNOWN",
+            allowableValues = {"INCREASED", "DECREASED", "UNCHANGED", "UNKNOWN"},
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private ChangeDirectionType changeDirection;
-    /**
-     * Величина изменения в базисных пунктах
-     */
+    @Schema(
+            description = """
+                    Величина изменения ставки Центробанка (в базисных пунктах):\s
+                    - Значение 0 обозначает изменение на 0%(процентов)
+                    - Значение 5 обозначает изменение на 0,5%(процента)
+                    - Значение 10 обозначает изменение на 1%(процент)
+                    - Значение 26 обозначает изменение на 2,6%(процента)
+                    """,
+            example = "15",
+            minimum = "0"
+    )
     private Integer changeRate;
-    /**
-     * Дата/Время создания записи в UTC
-     */
-    private Instant createTime;
-    /**
-     * Идентификатор пользователя, который создал запись
-     */
+    @Schema(
+            description = "Идентификатор пользователя, который создал запись",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String createUser;
-    /**
-     * Дата/Время последнего изменения записи в UTC
-     */
+    @Schema(
+            description = "Дата/время последнего изменения записи (UTC, ISO-8601)",
+            example = "2025-10-02T12:45:01Z",
+            format = "date-time",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Instant lastModifyTime;
-    /**
-     * Идентификатор пользователя, осуществившего последнее изменение записи
-     */
+    @Schema(
+            description = "Идентификатор пользователя, осуществившего последнее изменение записи",
+            example = "TSTPLID",
+            accessMode = Schema.AccessMode.READ_ONLY
+    )
     private String lastModifyUser;
 }
