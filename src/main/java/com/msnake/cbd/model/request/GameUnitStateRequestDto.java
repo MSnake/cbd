@@ -92,7 +92,7 @@ public class GameUnitStateRequestDto implements RequestEntity {
     private Instant levelUpTime;
     @Schema(
             description = """
-                    Статус объекта:\s
+                    Статус игровой единицы:\s
                     - ACTIVE — Активно/доступно
                     - DISABLE — Не активно/не доступно
                     - BLOCKED — Заблокировано
