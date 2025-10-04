@@ -1,6 +1,5 @@
 package com.msnake.cbd.model.response.json.game.state;
 
-import com.msnake.cbd.model.response.json.map.MapSpaceInfoResponseDto;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;

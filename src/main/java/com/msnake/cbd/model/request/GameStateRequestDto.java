@@ -1,7 +1,6 @@
 package com.msnake.cbd.model.request;
 
 import com.msnake.cbd.model.request.json.game.state.GameStateDataRequestDto;
-import com.msnake.cbd.model.response.json.game.state.GameStateDataResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

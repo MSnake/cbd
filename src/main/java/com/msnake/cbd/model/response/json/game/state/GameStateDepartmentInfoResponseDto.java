@@ -22,7 +22,7 @@ public class GameStateDepartmentInfoResponseDto {
     private Integer positionId;
     @Schema(
             description = "Уникальный идентификатор игровой единицы (UUID)",
-            example = "f1e7ae1b-c2ab-47b0-b323-2abd5cd7df40",
+            example = "081d2d2c-5e04-4b93-820a-f7d826fd7a93",
             format = "uuid",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
